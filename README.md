@@ -33,6 +33,13 @@ Mọi đường dẫn đều là đường dẫn tương đối nên trang chạ
 - Điểm cắt chân dung được đặt riêng cho từng màn hình bằng `object-position` trong `styles.css`:
   - Hero desktop: `26% 22%`. Hero mobile: `30% 18%`.
   - Người dạy desktop: `55% 32%`. Người dạy mobile: `58% 28%`.
+- **Bảng màu** nằm trong biến CSS ở đầu `styles.css`:
+  - tím mực `--ink #160F22`, tím mận `--plum #2C1C3B`, tím hoa cà `--lilac #C6ACDD`
+  - hoa cà pha ngà `--lilac-ivory #F2EAF5`, ngà ánh tím `--ivory #F6EFF7`
+  - vàng kim cổ `--gold #C6A35E`, vàng bắt sáng `--gold-hi #F0D79A`
+
+  Vàng chỉ dùng cho "2027", nút CTA và giá trên thanh đăng ký. Nhãn nhỏ và chi tiết phụ dùng tím hoa cà.
+  Hoạ tiết lá số đã được tô lại: viền kép và hoa thị bắt sáng, lưới 12 cung dịu hơn, không còn viền màu dư.
 - Mép ảnh nào chạm nền đều tan dần bằng CSS `mask-image`: hero (trái và đáy), ảnh minh hoạ, ảnh giảng viên (phải, trên, dưới) và banner đăng ký (trên và đáy, tan vào đúng màu nền form). Chỗ nền giấy chuyển sang nền mực có lớp ánh sáng và vân sợi kéo qua mép nối.
 - Hiệu ứng mở màn của hero dài khoảng 1 giây và chạy một lần: "Tự xem vận" hiện lên, rồi "2027" hiện sắc đồng kèm một vệt sáng lướt qua, cuối cùng là dòng phụ.
   CTA và học phí hiển thị ngay. Hiệu ứng chỉ bật khi có JavaScript và người xem không chọn giảm chuyển động (class `anim` trên thẻ `<html>`).
