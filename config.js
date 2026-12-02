@@ -1,0 +1,99 @@
+/*
+ * CẤU HÌNH DUY NHẤT CỦA TRANG — sửa ở đây là toàn trang cập nhật theo.
+ * Không đặt khoá bí mật / mật khẩu vào file này (ai cũng đọc được trên trình duyệt).
+ */
+window.SITE_CONFIG = {
+  brand: "Tử Vi Hoà Bùi",
+  courseName: "Tự xem vận 2027 & Bí quyết đọc vị con người chỉ trong 2 buổi",
+
+  // ---- Lịch học ---------------------------------------------------------
+  schedule: {
+    sessions: 2,
+    // Để trống [] khi chưa công bố → trang hiện "Lịch học sẽ được cập nhật".
+    // Khi chốt lịch, điền dạng "YYYY-MM-DD", ví dụ: ["2026-12-19", "2026-12-20"]
+    dates: [],
+    timeStart: "20:00",
+    timeEnd: "22:30",
+    timezoneLabel: "giờ Việt Nam",
+    timeIsTentative: true, // true → hiện chữ "dự kiến"
+  },
+
+  // ---- Ảnh trang trí tuỳ chọn (lớp riêng, chỉnh độc lập với ảnh chân dung) ----
+  // Để "" thì trang dùng lớp nền CSS có sẵn.
+  images: {
+    heroBackdrop: "", // ví dụ "assets/hero-hau-canh.webp" — hậu cảnh thư phòng phía sau chân dung hero
+    registerBand: "", // ví dụ "assets/dai-giay-do.webp" — dải ảnh ngang giấy dó trước khối đăng ký
+  },
+
+  // ---- Học phí ----------------------------------------------------------
+  fee: 500000, // đơn vị: đồng
+
+  // ---- Liên hệ & thanh toán --------------------------------------------
+  zaloAssistant: "0785279314",
+  bank: {
+    name: "VietinBank",
+    accountNumber: "109868250829",
+    accountHolder: "BÙI ĐOÀN HOÀ",
+    transferPrefix: "TV", // nội dung chuyển khoản = "TV " + số điện thoại
+    qrImage: "", // ví dụ "assets/qr-vietinbank.png" — để trống thì không hiện QR
+  },
+
+  // ---- Mạng xã hội (chỉ hiện khi có URL https hợp lệ) ---------------------
+  social: {
+    tiktok: "",
+    fanpage: "",
+  },
+
+  // ---- Nhận form đăng ký -------------------------------------------------
+  registration: {
+    // type: "apps-script" (Google Apps Script → Google Sheet) | "formspree" | "json"
+    type: "apps-script",
+    // Để trống "" → form hiện thông báo "chưa nhận đăng ký", KHÔNG báo thành công giả.
+    endpoint: "",
+    timeoutMs: 15000,
+  },
+
+  // ---- Phản hồi ---------------------------------------------------------
+  // Bản công khai CHỈ hiện mục có approved: true và sample: false.
+  // Nếu một khối không còn mục nào hợp lệ → ẩn cả khối.
+  // Mục sample: true chỉ hiện ở chế độ xem trước (mở trang trên máy tính của bạn
+  // tại localhost hoặc bằng file, kèm ?preview=1) và được gắn nhãn "Phản hồi mẫu".
+  studentFeedback: {
+    moreUrl: "", // "Đọc thêm cảm nhận về Thầy Hoà ↗"
+    items: [
+      {
+        sample: true, approved: false, name: "", sourceUrl: "",
+        quote: "Thầy Hoà giảng dạy rất thực tế, đi thẳng vào vấn đề, không dùng từ ngữ hàn lâm khó hiểu nên người mới như mình nghe tới đâu thấm tới đó.",
+      },
+      {
+        sample: true, approved: false, name: "", sourceUrl: "",
+        quote: "Nhờ cách phân tích các cách cục cơ bản của thầy mà mình hiểu rõ thế mạnh của bản thân hơn, biết cách ứng xử phù hợp với đối tác và người thân.",
+      },
+      {
+        sample: true, approved: false, name: "", sourceUrl: "",
+        quote: "Xem hữu duyên trên livestream của Thầy Hoà thấy luận giải rất sát thực tế, có tâm và định hướng rõ ràng nên đăng ký học ngay để tự xem vận cho gia đình.",
+      },
+      {
+        sample: true, approved: false, name: "", sourceUrl: "",
+        quote: "Thầy giải đáp thắc mắc rất nhiệt tình, kiên nhẫn cầm tay chỉ việc trên từng lá số giúp học viên tự tin đọc được hạn năm mới.",
+      },
+    ],
+  },
+
+  communityFeedback: {
+    items: [
+      {
+        sample: true, approved: false, name: "", source: "Fanpage", sourceUrl: "",
+        quote: "Kiến thức có hệ thống, loại bỏ yếu tố mê tín dị đoan, tập trung vào tính ứng dụng thực tế giúp người học chủ động hoạch định cuộc sống.",
+      },
+      {
+        sample: true, approved: false, name: "", source: "TikTok", sourceUrl: "",
+        quote: "Cách truyền đạt cô đọng, bình dân, dễ áp dụng. Những buổi chia sẻ trên TikTok và Zoom của thầy luôn mang lại góc nhìn sáng suốt.",
+      },
+      {
+        sample: true, approved: false, name: "", source: "Học viên khóa trước", sourceUrl: "",
+        quote: "Đối với người mới bắt đầu tìm hiểu Tử Vi thì phương pháp của Thầy Hoà rất dễ tiếp cận, có tài liệu hướng dẫn trước nên vào lớp bắt nhịp rất nhanh.",
+      },
+    ],
+  },
+};
