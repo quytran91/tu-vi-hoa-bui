@@ -88,6 +88,45 @@
   setImageVar("--hero-backdrop", IMG.heroBackdrop);
   setImageVar("--band-image", IMG.registerBand);
 
+  /* ---------- Video giới thiệu: chỉ tải khi người xem bấm phát ----------
+     config.video.youtube: link YouTube; hoặc config.video.src: tệp .mp4 (đặt trong assets/).
+     Chưa có cả hai → giữ chân dung tĩnh và phần giới thiệu ngắn. */
+  (function () {
+    var V = C.video || {};
+    var frame = $("[data-media-frame]"), btn = $("[data-video-play]");
+    if (!frame || !btn) return;
+    var yt = "";
+    if (V.youtube && isHttpUrl(V.youtube)) {
+      var m = /(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/.exec(V.youtube);
+      if (m) yt = m[1];
+    }
+    var mp4 = V.src && /^[\w\-./]+\.(mp4|webm)$/i.test(V.src) ? V.src : (V.src && isHttpUrl(V.src) && /^https:/.test(V.src) ? V.src : "");
+    if (!yt && !mp4) return;
+    if (V.poster && /^[\w\-./]+\.(webp|jpe?g|png)$/i.test(V.poster)) {
+      var img = $(".media__img", frame); img.removeAttribute("srcset"); img.src = V.poster;
+      var srcEl = $("source", frame); if (srcEl) srcEl.remove();
+    }
+    if (V.label) $(".media__play-text", btn).textContent = V.label;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      frame.classList.add("is-video");
+      frame.textContent = "";
+      var el;
+      if (yt) {
+        el = document.createElement("iframe");
+        el.src = "https://www.youtube-nocookie.com/embed/" + yt + "?autoplay=1&rel=0&playsinline=1";
+        el.title = "Video giới thiệu khóa học";
+        el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        el.allowFullscreen = true;
+      } else {
+        el = document.createElement("video");
+        el.src = mp4; el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = "auto";
+      }
+      frame.appendChild(el);
+      try { el.focus(); } catch (e) { /* bỏ qua */ }
+    }, { once: true });
+  })();
+
   /* ---------- Mạng xã hội ---------- */
   var socials = [["tiktok", "TikTok"], ["fanpage", "Fanpage"]].filter(function (p) {
     return C.social && isHttpUrl(C.social[p[0]]);

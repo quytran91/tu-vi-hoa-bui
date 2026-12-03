@@ -18,6 +18,15 @@ window.SITE_CONFIG = {
     timeIsTentative: true, // true → hiện chữ "dự kiến"
   },
 
+  // ---- Video giới thiệu ở hero (để trống = hiện chân dung tĩnh) ----
+  // Người xem phải tự bấm "Xem video giới thiệu" thì video mới tải và phát.
+  video: {
+    youtube: "", // ví dụ "https://www.youtube.com/watch?v=XXXXXXXXXXX" (có thể để chế độ Không công khai)
+    src: "",     // hoặc tệp tự lưu, ví dụ "assets/video-gioi-thieu.mp4" (nên < 20 MB)
+    poster: "",  // ảnh bìa video; để trống = dùng chân dung hiện tại
+    label: "Xem video giới thiệu",
+  },
+
   // ---- Ảnh trang trí tuỳ chọn (lớp riêng, chỉnh độc lập với ảnh chân dung) ----
   // Để "" thì trang dùng lớp nền CSS có sẵn.
   images: {

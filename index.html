@@ -4,22 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tự xem vận 2027 & Bí quyết đọc vị con người — Tử Vi Hoà Bùi</title>
-  <meta name="description" content="Khóa học Tử Vi trực tuyến qua Zoom (2 buổi) cùng Thầy Hoà: tự xem vận năm 2027 Đinh Mùi và bí quyết đọc vị con người qua các cách cục trên lá số.">
+  <meta name="description" content="Khóa học Tử Vi trực tuyến qua Zoom (2 buổi, 500.000đ) cùng Thầy Hoà: tự xem vận năm 2027 Đinh Mùi và bí quyết đọc vị con người qua các cách cục trên lá số.">
   <meta property="og:title" content="Tự xem vận 2027 & Bí quyết đọc vị con người chỉ trong 2 buổi">
-  <meta property="og:description" content="Khóa học Tử Vi trực tuyến qua Zoom cùng Thầy Hoà — Tử Vi Hoà Bùi.">
-  <meta property="og:image" content="assets/thay-hoa-hero-960.jpg">
+  <meta property="og:description" content="Khóa học Tử Vi 2 buổi qua Zoom cùng Thầy Hoà — Tử Vi Hoà Bùi.">
+  <meta property="og:image" content="assets/thay-hoa-thu-phong-1400.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a0f18">
+  <meta name="theme-color" content="#160F22">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 960px)"
-        imagesrcset="assets/thay-hoa-hero-rong-1100.webp 1100w, assets/thay-hoa-hero-rong-1380.webp 1380w"
-        imagesizes="88vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 959px)"
-        imagesrcset="assets/thay-hoa-hero-640.webp 640w, assets/thay-hoa-hero-960.webp 960w"
-        imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/thay-hoa-thu-phong-900.webp 900w, assets/thay-hoa-thu-phong-1400.webp 1400w" imagesizes="(min-width: 960px) 52vw, 120vw" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script>
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -30,7 +25,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#noi-dung-chinh">Bỏ qua đến nội dung</a>
+  <a class="skip-link" href="#dang-ky">Bỏ qua đến form đăng ký</a>
 
   <!-- THANH ĐẦU TRANG -->
   <header class="topbar">
@@ -39,225 +34,60 @@
         <span class="brand__seal" aria-hidden="true">紫</span>
         <span class="brand__name">Tử Vi Hoà Bùi</span>
       </a>
-      <div class="topbar__right">
-        <span class="topbar__note">Khóa học trực tuyến qua Zoom (<span data-bind="sessions">2</span> buổi)</span>
-        <nav class="topbar__social" data-social aria-label="Mạng xã hội" hidden></nav>
-      </div>
+      <p class="topbar__note"><span data-bind="sessions">2</span> buổi Zoom · <strong data-bind="fee">500.000đ</strong></p>
+      <nav class="topbar__social" data-social aria-label="Mạng xã hội" hidden></nav>
     </div>
   </header>
 
   <main id="noi-dung-chinh">
-    <!-- 1. HERO -->
+    <!-- 1. HERO + FORM SỚM -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <!-- Lớp hậu cảnh độc lập: đặt ảnh ChatGPT qua config.images.heroBackdrop -->
       <div class="hero__backdrop" aria-hidden="true"></div>
 
-      <figure class="hero__portrait">
-        <picture>
-          <!-- Desktop: ảnh có mép trái mở rộng (màu nhoè từ mép ảnh) để tan vào nền chữ -->
-          <source media="(min-width: 960px)" type="image/webp" srcset="assets/thay-hoa-hero-rong-1100.webp 1100w, assets/thay-hoa-hero-rong-1380.webp 1380w" sizes="88vw">
-          <source media="(min-width: 960px)" srcset="assets/thay-hoa-hero-rong-1100.jpg 1100w, assets/thay-hoa-hero-rong-1380.jpg 1380w" sizes="88vw">
-          <!-- Mobile: ảnh vuông gốc, điểm cắt riêng -->
-          <source type="image/webp" srcset="assets/thay-hoa-hero-640.webp 640w, assets/thay-hoa-hero-960.webp 960w" sizes="100vw">
-          <img src="assets/thay-hoa-hero-960.jpg"
-               srcset="assets/thay-hoa-hero-640.jpg 640w, assets/thay-hoa-hero-960.jpg 960w"
-               sizes="100vw"
-               width="960" height="960" fetchpriority="high" decoding="async"
-               alt="Thầy Hoà đọc sách bên khóm cây, ánh sáng tự nhiên">
-        </picture>
-        <img class="hero__laso" src="assets/la-so-khac-dong-hero-900.webp"
-             srcset="assets/la-so-khac-dong-hero-600.webp 600w, assets/la-so-khac-dong-hero-900.webp 900w"
-             sizes="(min-width: 960px) 25vw, 36vw" width="900" height="900" alt="" aria-hidden="true" decoding="async">
-        <figcaption class="hero__caption">Thầy Hoà — người sáng lập Tử Vi Hoà Bùi</figcaption>
-      </figure>
-
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="hero__kicker"><span class="rule" aria-hidden="true"></span>Năm Đinh Mùi</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="hero__title-main"><span class="w">Tự</span> <span class="w">xem</span> <span class="w">vận</span></span>
-            <span class="hero__year" data-text="2027">2027</span>
-            <span class="hero__title-sub"><span class="sub-line"><span class="amp">&amp;</span> Bí quyết đọc vị con người</span> <span class="sub-line">chỉ trong 2 buổi</span></span>
-          </h1>
-          <div class="hero__actions">
-            <a class="btn btn--gold" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
-            <p class="hero__price"><span><span data-bind="sessions">2</span> buổi Zoom</span><span class="dot" aria-hidden="true">·</span><strong data-bind="fee">500.000đ</strong></p>
-            <p class="hero__note">Có phần thực hành &amp; hỏi đáp trên lá số học viên</p>
-          </div>
-          <p class="hero__lead">Không cần mất nhiều năm nghiền ngẫm lý thuyết hàn lâm hay thuộc lòng hàng trăm sao phức tạp. Với phương pháp <strong>Đơn giản – Thực tế – Dễ áp dụng</strong>, chỉ sau 2 buổi học, bạn sẽ nắm được bí quyết đọc vị chính mình, nhìn thấu tính cách người đối diện và tự tay giải mã bức tranh vận hạn 2027: đâu là thuận lợi cần nắm bắt, đâu là rủi ro phải chủ động né tránh.</p>
-        </div>
+      <div class="container hero__head">
+        <p class="hero__kicker"><span class="rule" aria-hidden="true"></span><span>Năm Đinh Mùi<span class="kick-more"> · Khóa học trực tuyến <span data-bind="sessions">2</span> buổi</span></span></p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-main"><span class="w">Tự</span> <span class="w">xem</span> <span class="w">vận</span></span>
+          <span class="hero__year">2027</span>
+          <span class="hero__title-sub"><span class="sub-line"><span class="amp">&amp;</span> Bí quyết đọc vị con người</span> <span class="sub-line">chỉ trong 2 buổi</span></span>
+        </h1>
+        <p class="hero__facts">
+          <span><span data-bind="sessions">2</span> buổi tối qua Zoom</span>
+          <span><strong data-bind="fee">500.000đ</strong></span>
+          <span>Thực hành &amp; hỏi đáp trên lá số học viên</span>
+        </p>
+        <a class="btn btn--gold hero__cta" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
       </div>
-    </section>
 
-    <!-- 2. THẺ TÓM TẮT NHANH -->
-    <section class="summary" aria-label="Tóm tắt khóa học">
-      <div class="container">
-        <dl class="summary__grid">
-          <div class="summary__item">
-            <dt>Lịch học</dt>
-            <dd><strong><span data-bind="sessions">2</span> buổi tối</strong><span class="muted" data-bind="dates">Lịch học sẽ được cập nhật</span></dd>
+      <div class="container stage">
+        <!-- Video giới thiệu (khi có config.video) hoặc chân dung tĩnh -->
+        <figure class="media" data-media>
+          <img class="media__laso" src="assets/la-so-khac-dong-hero-900.webp"
+               srcset="assets/la-so-khac-dong-hero-600.webp 600w, assets/la-so-khac-dong-hero-900.webp 900w"
+               sizes="(min-width: 960px) 50vw, 100vw" width="900" height="900" alt="" aria-hidden="true" decoding="async">
+          <div class="media__frame" data-media-frame>
+            <picture>
+              <source type="image/webp" srcset="assets/thay-hoa-thu-phong-900.webp 900w, assets/thay-hoa-thu-phong-1400.webp 1400w" sizes="(min-width: 960px) 52vw, 120vw">
+              <img class="media__img" src="assets/thay-hoa-thu-phong-1400.jpg"
+                   width="1400" height="788" fetchpriority="high" decoding="async"
+                   alt="Thầy Hoà đọc sách trong thư phòng, ánh đèn ấm">
+            </picture>
+            <button class="media__play" type="button" data-video-play hidden>
+              <span class="media__play-icon" aria-hidden="true"></span>
+              <span class="media__play-text">Xem video giới thiệu</span>
+            </button>
           </div>
-          <div class="summary__item">
-            <dt>Khung giờ <span data-bind="tentative">dự kiến</span></dt>
-            <dd><strong data-bind="time">20:00 – 22:30</strong><span class="muted" data-bind="tz">giờ Việt Nam</span></dd>
-          </div>
-          <div class="summary__item summary__item--wide">
-            <dt>Hình thức</dt>
-            <dd><strong>Trực tuyến qua Zoom • <span data-bind="sessions">2</span> buổi</strong><span class="muted">Có tài liệu hướng dẫn gửi trước và phần giao lưu hỏi đáp</span></dd>
-          </div>
-          <div class="summary__item">
-            <dt>Học phí</dt>
-            <dd><strong class="gold" data-bind="fee">500.000đ</strong></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 3. NỘI DUNG KHÓA HỌC (nền giấy ngà) -->
-    <section class="paper-section" id="noi-dung" aria-labelledby="noi-dung-title">
-      <div class="container story">
-        <div class="story__text">
-          <p class="eyebrow eyebrow--ink">NỘI DUNG KHÓA HỌC</p>
-          <h2 id="noi-dung-title">Cùng tìm hiểu năm 2027 &amp; các cách cục trên lá số của mình</h2>
-          <div class="story__intro">
-            <p>Qua các cách cục Tử Vi, bạn tìm hiểu nội lực của chính mình: thế mạnh nằm ở đâu, thiên hướng nghiêng về phía nào và con đường nào phù hợp với bản thân.</p>
-            <p>Theo tinh thần <em>“Dụng nhân như dụng mộc”</em>, bạn tìm hiểu tính cách, tài năng của người khác và cách tương tác với đối tác, bạn bè, vợ chồng, con cái, anh em để ứng xử cho phù hợp.</p>
-            <p>Phần luận vận giúp bạn đọc lá số theo góc nhìn Tử Vi, xem xét thuận lợi và rủi ro trong năm 2027 cùng tầm nhìn 5 năm, để chủ động cân nhắc kế hoạch công việc, tài chính và các mối quan hệ.</p>
-          </div>
-        </div>
-        <figure class="story__plate">
-          <!-- Thay bằng ảnh chụp cận cảnh giấy, mực, bàn gỗ khi có: assets/can-canh-la-so.webp -->
-          <img src="assets/la-so-khac.svg" width="1260" height="860" loading="lazy" decoding="async"
-               alt="Minh hoạ lá số Tử Vi 12 cung khắc trên giấy dó, đặt trên bàn gỗ tối">
-          <figcaption>Mười hai cung trên lá số, ô Mùi ứng với năm 2027.</figcaption>
+          <figcaption class="media__caption">
+            <strong>Thầy Hoà</strong> — Người sáng lập &amp; giảng viên chính tại Tử Vi Hoà Bùi.
+            <span class="media__more">Nghiên cứu, tư vấn và đào tạo Tử Vi Đẩu Số theo phong cách đơn giản, thực tế, dễ áp dụng.</span>
+          </figcaption>
         </figure>
-      </div>
 
-      <div class="container roadmap">
-        <div class="roadmap__head">
-          <p class="eyebrow eyebrow--ink">Lộ trình 2 buổi</p>
-          <p class="roadmap__note">Năm phần học, đi từ hiểu mình, hiểu người đến đọc vận năm mới.</p>
-        </div>
-        <ol class="modules">
-          <li class="module">
-            <span class="module__no" aria-hidden="true">01</span>
-            <h3>Các cách cục cơ bản trong Tử Vi</h3>
-            <p>Nhận diện thế mạnh, thiên hướng của bản thân và tìm hiểu tính cách, tài năng của người khác để dùng người và ứng xử phù hợp.</p>
-          </li>
-          <li class="module">
-            <span class="module__no" aria-hidden="true">02</span>
-            <h3>Tính chất cát, hung của một năm trên lá số</h3>
-            <p>Xét tổng quan vận 2027, năm Đinh Mùi, và nhận diện điểm thuận lợi hay thử thách.</p>
-          </li>
-          <li class="module">
-            <span class="module__no" aria-hidden="true">03</span>
-            <h3>Khi vận thuận lợi</h3>
-            <p>Xem xét những cơ hội về công việc, tài chính và các dự định mới.</p>
-          </li>
-          <li class="module">
-            <span class="module__no" aria-hidden="true">04</span>
-            <h3>Khi vận khó khăn</h3>
-            <p>Nhận diện những điểm cần chú ý trong năm tới và tầm nhìn 5 năm để chủ động chuẩn bị.</p>
-          </li>
-          <li class="module">
-            <span class="module__no" aria-hidden="true">05</span>
-            <h3>Giao lưu &amp; hỏi đáp trực tiếp trên lá số học viên</h3>
-            <p>Thực hành có hướng dẫn, kèm tài liệu nhập môn gửi trước buổi học.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+        <!-- FORM DUY NHẤT — mọi CTA cuộn về đây -->
+        <div class="form-card" id="dang-ky" tabindex="-1" aria-labelledby="form-title">
+          <h2 class="form-card__title" id="form-title">Đăng ký khóa học</h2>
+          <p class="form-card__meta"><span data-bind="sessions">2</span> buổi tối qua Zoom · <span data-bind="time">20:00 – 22:30</span> · <span data-bind="dates">Lịch học sẽ được cập nhật</span></p>
 
-    <!-- 4. THÔNG TIN KHÓA HỌC -->
-    <section class="info" id="thong-tin" aria-labelledby="thong-tin-title">
-      <div class="container info__grid">
-        <header>
-          <p class="eyebrow">THÔNG TIN KHÓA HỌC</p>
-          <h2 id="thong-tin-title">Thời gian &amp; hình thức</h2>
-        </header>
-        <dl class="info-table">
-          <div><dt>Ngày học</dt><dd><span data-bind="sessions">2</span> buổi tối — <span data-bind="dates-long">lịch cụ thể sẽ được cập nhật</span></dd></div>
-          <div><dt>Giờ học <span data-bind="tentative">dự kiến</span></dt><dd><span data-bind="time">20:00 – 22:30</span>, <span data-bind="tz">giờ Việt Nam</span></dd></div>
-          <div><dt>Hình thức</dt><dd>Trực tuyến qua Zoom • <span data-bind="sessions">2</span> buổi, có tài liệu gửi trước giờ học</dd></div>
-          <div><dt>Học phí</dt><dd class="gold info-fee" data-bind="fee">500.000đ</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 5. NGƯỜI DẠY -->
-    <section class="teacher" id="nguoi-day" aria-labelledby="nguoi-day-title">
-      <figure class="teacher__photo">
-        <picture>
-          <source type="image/webp" srcset="assets/thay-hoa-ban-lam-viec-800.webp 800w, assets/thay-hoa-ban-lam-viec-1200.webp 1200w" sizes="(min-width: 960px) 50vw, 100vw">
-          <img src="assets/thay-hoa-ban-lam-viec-800.jpg"
-               srcset="assets/thay-hoa-ban-lam-viec-800.jpg 800w, assets/thay-hoa-ban-lam-viec-1200.jpg 1200w"
-               sizes="(min-width: 960px) 50vw, 100vw"
-               width="1200" height="1600" loading="lazy" decoding="async"
-               alt="Thầy Hoà làm việc tại bàn, bên cửa sổ nhìn ra vườn cây">
-        </picture>
-      </figure>
-      <div class="teacher__body">
-        <p class="eyebrow">NGƯỜI DẠY</p>
-        <h2 id="nguoi-day-title">Thầy Hoà</h2>
-        <p class="teacher__role">Người sáng lập &amp; giảng viên chính tại Tử Vi Hoà Bùi</p>
-        <p class="teacher__desc">Chuyên nghiên cứu, tư vấn và đào tạo Tử Vi Đẩu Số theo phong cách đơn giản, thực tế, dễ hiểu và dễ áp dụng vào đời sống.</p>
-        <ul class="method" aria-label="Phương pháp">
-          <li>Đơn giản</li>
-          <li>Thực tế</li>
-          <li>Dễ áp dụng</li>
-        </ul>
-        <div class="teacher__course">
-          <span class="teacher__course-label">Khóa học</span>
-          <p>Tự xem vận 2027 &amp; Bí quyết đọc vị con người chỉ trong 2 buổi.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. HỌC VIÊN & KHÁCH HÀNG NÓI VỀ THẦY -->
-    <section class="voices" id="phan-hoi-hoc-vien" aria-labelledby="phvh-title" data-feedback="studentFeedback" hidden>
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow">HỌC VIÊN &amp; KHÁCH HÀNG NÓI VỀ THẦY</p>
-          <h2 id="phvh-title">Học cùng Thầy Hoà</h2>
-        </header>
-        <div class="quotes quotes--feature" data-feedback-list></div>
-        <p class="more-link" data-feedback-more hidden></p>
-        <p class="disclaimer">Chia sẻ cá nhân của học viên. Trải nghiệm mỗi người khác nhau.</p>
-      </div>
-    </section>
-
-    <!-- 7. MỌI NGƯỜI NÓI VỀ KÊNH -->
-    <section class="voices voices--paper" id="cong-dong" aria-labelledby="cong-dong-title" data-feedback="communityFeedback" hidden>
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow eyebrow--ink">MỌI NGƯỜI NÓI VỀ KÊNH</p>
-          <h2 id="cong-dong-title">Cộng đồng Tử Vi Hoà Bùi</h2>
-        </header>
-        <div class="quotes quotes--list" data-feedback-list></div>
-        <p class="disclaimer">Chia sẻ cá nhân. Trải nghiệm mỗi người khác nhau.</p>
-      </div>
-    </section>
-
-    <!-- 8. ĐĂNG KÝ & THANH TOÁN -->
-    <section class="register" id="dang-ky" aria-labelledby="dang-ky-title">
-      <!-- Banner giấy dó có lá số in chìm: assets/banner-dang-ky-tu-vi-v2-*.webp (đổi qua config.images.registerBand) -->
-      <div class="band">
-        <div class="band__art" aria-hidden="true"></div>
-        <div class="container band__text">
-          <p class="eyebrow">ĐĂNG KÝ THAM GIA</p>
-          <h2 id="dang-ky-title">Hẹn bạn trong 2 buổi học Zoom</h2>
-          <p class="band__lead">Bạn điền thông tin bên dưới để đăng ký. Nếu có điều muốn hỏi về vận hạn năm 2027, bạn có thể ghi lại trong form để thầy giải đáp trong phần giao lưu.</p>
-          <ol class="flow" aria-label="Ba bước đăng ký">
-            <li><span class="flow__no" aria-hidden="true">1</span>Điền thông tin</li>
-            <li><span class="flow__no" aria-hidden="true">2</span>Chuyển khoản <span data-bind="fee">500.000đ</span></li>
-            <li><span class="flow__no" aria-hidden="true">3</span>Nhận lời mời vào nhóm Zalo sau khi được xác nhận</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="container register__grid">
-        <!-- Form -->
-        <div class="form-card">
           <div class="notice notice--warn" data-form-closed hidden role="status">
             <strong>Form đăng ký chưa mở.</strong> Trang đang chờ kết nối dịch vụ nhận đăng ký nên thông tin gửi lúc này sẽ chưa được ghi nhận. Bạn vui lòng nhắn Zalo Trợ lý <a data-bind-zalo-link href="#"><span data-bind="zalo">0785279314</span></a> để giữ chỗ.
           </div>
@@ -275,9 +105,8 @@
             </div>
             <div class="field">
               <label for="f-question">Điều bạn muốn hỏi về năm 2027 <span class="optional">(không bắt buộc)</span></label>
-              <textarea id="f-question" name="question" rows="4" placeholder="Bạn có thể viết câu hỏi tại đây..." maxlength="2000"></textarea>
+              <textarea id="f-question" name="question" rows="3" placeholder="Bạn có thể viết câu hỏi tại đây..." maxlength="2000"></textarea>
             </div>
-            <!-- Bẫy spam: người thật không thấy ô này -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
               <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -300,7 +129,7 @@
             <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
           </form>
 
-          <!-- Chỉ hiện sau khi dịch vụ nhận form trả về {"ok": true} (đã lưu). Trạng thái lưu: "Chờ thanh toán". -->
+          <!-- Chỉ hiện sau khi dịch vụ nhận form trả về {"ok": true} (đã lưu, trạng thái "Chờ thanh toán") -->
           <div class="success" id="reg-success" hidden tabindex="-1">
             <p class="success__badge">Đã lưu đăng ký</p>
             <h3>Đã nhận thông tin đăng ký. Bước tiếp theo là chuyển khoản học phí <span data-bind="fee">500.000đ</span>.</h3>
@@ -314,12 +143,9 @@
                 <button type="button" class="btn-copy" data-copy="memo">Sao chép nội dung</button></dd></div>
             </dl>
             <div class="qr" data-qr hidden><img alt="Mã QR chuyển khoản VietinBank" width="220" height="220"></div>
-
             <div class="zalo-step">
               <p class="zalo-step__title">Gửi ảnh giao dịch qua Zalo trợ lý</p>
-              <!-- Hiện khi config.zaloAssistantUrl có link Zalo chính thức của trợ lý -->
               <a class="btn btn--gold" data-zalo-cta href="#" target="_blank" rel="noopener" hidden>Gửi ảnh giao dịch qua Zalo trợ lý</a>
-              <!-- Hiện khi chưa có link: số Zalo + nút sao chép -->
               <div class="zalo-step__fallback" data-zalo-fallback>
                 <span class="zalo-step__num mono" data-bind="zalo">0785279314</span>
                 <button type="button" class="btn-copy" data-copy="zalo">Sao chép số Zalo</button>
@@ -329,25 +155,152 @@
             <p class="success__note">Sau khi đối chiếu giao dịch, trợ lý sẽ mời bạn vào nhóm Zalo kín của lớp và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Hướng dẫn thanh toán (giấy sáng) -->
-        <aside class="paper" aria-labelledby="pay-title">
-          <h3 id="pay-title">Hướng dẫn thanh toán</h3>
-          <dl class="pay-list pay-list--paper">
-            <div><dt>Học phí chuyển khoản</dt><dd><strong data-bind="fee">500.000đ</strong></dd></div>
-            <div><dt>Ngân hàng</dt><dd data-bind="bank-name">VietinBank</dd></div>
-            <div><dt>Số tài khoản</dt><dd><span class="mono" data-bind="account">109868250829</span>
-              <button type="button" class="btn-copy btn-copy--paper" data-copy="account">Sao chép</button></dd></div>
-            <div><dt>Chủ tài khoản</dt><dd data-bind="holder">BÙI ĐOÀN HOÀ</dd></div>
-            <div><dt>Nội dung chuyển khoản</dt><dd><span class="mono">TV + số điện thoại của bạn</span></dd></div>
-          </dl>
-          <ol class="steps">
-            <li>Gửi form đăng ký trên trang này.</li>
-            <li>Chuyển khoản học phí theo thông tin trên.</li>
-            <li>Gửi ảnh giao dịch qua Zalo Trợ lý <a data-bind-zalo-link href="#"><strong data-bind="zalo">0785279314</strong></a>.</li>
-            <li>Sau khi đối chiếu giao dịch, trợ lý mời bạn vào nhóm Zalo kín của lớp và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.</li>
+    <!-- 2. HỌC ĐƯỢC GÌ (nền hoa cà pha ngà) -->
+    <section class="learn" id="noi-dung" aria-labelledby="learn-title">
+      <div class="container learn__grid">
+        <figure class="learn__img">
+          <picture>
+            <source type="image/webp" srcset="assets/hoc-duoc-gi-800.webp 800w, assets/hoc-duoc-gi-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 100vw">
+            <img src="assets/hoc-duoc-gi-1200.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Tờ lá số 12 cung trên giấy dó, đặt trên bàn gỗ tối cạnh nghiên mực, ánh sáng xiên">
+          </picture>
+        </figure>
+        <div class="learn__text">
+          <p class="eyebrow eyebrow--ink">HỌC ĐƯỢC GÌ</p>
+          <h2 id="learn-title">Cùng tìm hiểu năm 2027 &amp; các cách cục trên lá số của mình</h2>
+          <ol class="benefits">
+            <li>
+              <h3>Hiểu thế mạnh và thiên hướng của mình</h3>
+              <p>Qua các cách cục Tử Vi, bạn nhận ra nội lực, thế mạnh, thiên hướng và con đường phù hợp với bản thân.</p>
+            </li>
+            <li>
+              <h3>Tìm hiểu cách tương tác với người khác</h3>
+              <p>Theo tinh thần <em>“Dụng nhân như dụng mộc”</em>: tính cách, tài năng của đối tác, bạn bè, vợ chồng, con cái, anh em để ứng xử cho phù hợp.</p>
+            </li>
+            <li>
+              <h3>Tập luận thuận lợi và thử thách năm 2027</h3>
+              <p>Đọc lá số theo góc nhìn Tử Vi, xem xét năm 2027 cùng tầm nhìn 5 năm để chủ động cân nhắc kế hoạch công việc, tài chính và các mối quan hệ.</p>
+            </li>
           </ol>
-        </aside>
+        </div>
+      </div>
+
+      <div class="container roadmap">
+        <div class="roadmap__head">
+          <p class="eyebrow eyebrow--ink">LỘ TRÌNH 2 BUỔI</p>
+          <h2 class="roadmap__title">Tự xem vận 2027 &amp; Bí quyết đọc vị con người chỉ trong 2 buổi</h2>
+          <dl class="course-info">
+            <div><dt>Hình thức</dt><dd>Trực tuyến qua Zoom · <span data-bind="sessions">2</span> buổi tối</dd></div>
+            <div><dt>Lịch học</dt><dd data-bind="dates-long">lịch cụ thể sẽ được cập nhật</dd></div>
+            <div><dt>Giờ học <span data-bind="tentative">dự kiến</span></dt><dd><span data-bind="time">20:00 – 22:30</span>, <span data-bind="tz">giờ Việt Nam</span></dd></div>
+            <div><dt>Học phí</dt><dd><strong data-bind="fee">500.000đ</strong></dd></div>
+          </dl>
+        </div>
+        <ol class="modules">
+          <li class="module"><span class="module__no" aria-hidden="true">01</span><h3>Các cách cục cơ bản trong Tử Vi</h3><p>Nhận diện thế mạnh, thiên hướng của bản thân và tìm hiểu tính cách, tài năng của người khác để dùng người và ứng xử phù hợp.</p></li>
+          <li class="module"><span class="module__no" aria-hidden="true">02</span><h3>Tính chất cát, hung của một năm trên lá số</h3><p>Xét tổng quan vận 2027, năm Đinh Mùi, và nhận diện điểm thuận lợi hay thử thách.</p></li>
+          <li class="module"><span class="module__no" aria-hidden="true">03</span><h3>Khi vận thuận lợi</h3><p>Xem xét những cơ hội về công việc, tài chính và các dự định mới.</p></li>
+          <li class="module"><span class="module__no" aria-hidden="true">04</span><h3>Khi vận khó khăn</h3><p>Nhận diện những điểm cần chú ý trong năm tới và tầm nhìn 5 năm để chủ động chuẩn bị.</p></li>
+          <li class="module"><span class="module__no" aria-hidden="true">05</span><h3>Giao lưu &amp; hỏi đáp trực tiếp trên lá số học viên</h3><p>Thực hành có hướng dẫn, kèm tài liệu nhập môn gửi trước buổi học.</p></li>
+        </ol>
+        <p class="roadmap__cta"><a class="btn btn--ink" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a></p>
+      </div>
+    </section>
+
+    <!-- 3. NGƯỜI DẠY -->
+    <section class="teacher" id="nguoi-day" aria-labelledby="nguoi-day-title">
+      <figure class="teacher__photo">
+        <picture>
+          <source type="image/webp" srcset="assets/thay-hoa-ban-lam-viec-800.webp 800w, assets/thay-hoa-ban-lam-viec-1200.webp 1200w" sizes="(min-width: 960px) 52vw, 100vw">
+          <img src="assets/thay-hoa-ban-lam-viec-800.jpg"
+               srcset="assets/thay-hoa-ban-lam-viec-800.jpg 800w, assets/thay-hoa-ban-lam-viec-1200.jpg 1200w"
+               sizes="(min-width: 960px) 52vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async"
+               alt="Thầy Hoà làm việc tại bàn, bên cửa sổ nhìn ra vườn cây">
+        </picture>
+      </figure>
+      <div class="teacher__body">
+        <p class="eyebrow">NGƯỜI DẠY</p>
+        <h2 id="nguoi-day-title">Thầy Hoà</h2>
+        <p class="teacher__role">Người sáng lập &amp; giảng viên chính tại Tử Vi Hoà Bùi</p>
+        <p class="teacher__desc">Chuyên nghiên cứu, tư vấn và đào tạo Tử Vi Đẩu Số theo phong cách đơn giản, thực tế, dễ hiểu và dễ áp dụng vào đời sống.</p>
+        <ul class="method" aria-label="Phương pháp">
+          <li>Đơn giản</li>
+          <li>Thực tế</li>
+          <li>Dễ áp dụng</li>
+        </ul>
+        <div class="teacher__course">
+          <span class="teacher__course-label">Khóa học</span>
+          <p>Tự xem vận 2027 &amp; Bí quyết đọc vị con người chỉ trong 2 buổi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÁCH THAM GIA -->
+    <section class="join" id="cach-tham-gia" aria-labelledby="join-title">
+      <div class="container">
+        <p class="eyebrow">CÁCH THAM GIA</p>
+        <h2 id="join-title">Ba bước để vào lớp</h2>
+        <ol class="join__steps">
+          <li>
+            <span class="join__no" aria-hidden="true">1</span>
+            <h3>Gửi đăng ký</h3>
+            <p>Điền họ tên, số Zalo và câu hỏi về năm 2027 (nếu có) ở form đầu trang.</p>
+          </li>
+          <li>
+            <span class="join__no" aria-hidden="true">2</span>
+            <h3>Chuyển khoản <span data-bind="fee">500.000đ</span></h3>
+            <p><span data-bind="bank-name">VietinBank</span> · <span data-bind="account">109868250829</span> · <span data-bind="holder">BÙI ĐOÀN HOÀ</span>. Nội dung: TV + số điện thoại của bạn.</p>
+          </li>
+          <li>
+            <span class="join__no" aria-hidden="true">3</span>
+            <h3>Nhận lời mời vào nhóm Zalo sau khi trợ lý xác nhận</h3>
+            <p>Gửi ảnh giao dịch qua Zalo trợ lý <a data-bind-zalo-link href="#"><span data-bind="zalo">0785279314</span></a>. Trợ lý đối chiếu rồi mời bạn vào nhóm kín của lớp.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PHẢN HỒI (chỉ hiện phản hồi thật đã duyệt) -->
+    <section class="voices" id="phan-hoi-hoc-vien" aria-labelledby="phvh-title" data-feedback="studentFeedback" hidden>
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">HỌC VIÊN &amp; KHÁCH HÀNG NÓI VỀ THẦY</p>
+          <h2 id="phvh-title">Học cùng Thầy Hoà</h2>
+        </header>
+        <div class="quotes quotes--feature" data-feedback-list></div>
+        <p class="more-link" data-feedback-more hidden></p>
+        <p class="disclaimer">Chia sẻ cá nhân của học viên. Trải nghiệm mỗi người khác nhau.</p>
+      </div>
+    </section>
+    <section class="voices voices--paper" id="cong-dong" aria-labelledby="cong-dong-title" data-feedback="communityFeedback" hidden>
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow eyebrow--ink">MỌI NGƯỜI NÓI VỀ KÊNH</p>
+          <h2 id="cong-dong-title">Cộng đồng Tử Vi Hoà Bùi</h2>
+        </header>
+        <div class="quotes quotes--list" data-feedback-list></div>
+        <p class="disclaimer">Chia sẻ cá nhân. Trải nghiệm mỗi người khác nhau.</p>
+      </div>
+    </section>
+
+    <!-- ĐOẠN CHỐT: banner giấy dó + khối thanh toán nền tối -->
+    <section class="closing" id="thanh-toan" aria-labelledby="closing-title">
+      <div class="closing__art" aria-hidden="true"></div>
+      <div class="container closing__inner">
+        <p class="eyebrow">ĐĂNG KÝ THAM GIA</p>
+        <h2 id="closing-title">Hẹn bạn trong 2 buổi học Zoom</h2>
+        <p class="closing__lead">Bạn điền thông tin ở form đầu trang để đăng ký. Nếu có điều muốn hỏi về vận hạn năm 2027, bạn có thể ghi lại trong form để thầy giải đáp trong phần giao lưu.</p>
+        <dl class="pay-mini">
+          <div><dt>Học phí</dt><dd><strong data-bind="fee">500.000đ</strong></dd></div>
+          <div><dt>Ngân hàng</dt><dd data-bind="bank-name">VietinBank</dd></div>
+          <div><dt>Số tài khoản</dt><dd><span class="mono" data-bind="account">109868250829</span> <button type="button" class="btn-copy" data-copy="account">Sao chép</button></dd></div>
+          <div><dt>Chủ tài khoản</dt><dd data-bind="holder">BÙI ĐOÀN HOÀ</dd></div>
+          <div><dt>Nội dung</dt><dd>TV + số điện thoại của bạn</dd></div>
+        </dl>
+        <a class="btn btn--gold" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
       </div>
     </section>
   </main>

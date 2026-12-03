@@ -18,48 +18,51 @@ Mọi đường dẫn đều là đường dẫn tương đối nên trang chạ
 
 ---
 
-## 1. Ảnh và lớp hình
+## 1. Bố cục, ảnh và video
 
-| Section | Nguồn | Tệp trong `assets/` |
+**Hành trình người xem (03/12/2026, theo cách tổ chức trang Marisa Peer):**
+1. Tiêu đề, cùng dòng "2 buổi Zoom · 500.000đ".
+2. Video giới thiệu (hoặc ảnh chân dung) đặt cạnh **form duy nhất**.
+3. Học được gì (nền hoa cà pha ngà), rồi lộ trình 5 mục và thông tin khóa học.
+4. Người dạy (chân dung khổ lớn), rồi ba bước tham gia.
+5. Phản hồi thật đã duyệt.
+6. Đoạn chốt nền tối, có khối thông tin thanh toán.
+
+Mọi nút "Đăng ký khóa học" đều cuộn về form ở đầu trang (`#dang-ky`).
+Trên mobile, thứ tự là tiêu đề → nút cuộn đến form → ảnh hoặc video gọn → form.
+
+| Vị trí | Nguồn | Tệp trong `assets/` |
 |---|---|---|
-| Hero desktop (ảnh lớn bên phải) | Ảnh gốc `4255715f-…jpg`. Mép trái được nối thêm dải màu nhoè lấy từ cột ảnh sát mép, để ảnh tan dần vào nền chữ mà không lộ đường ráp | `thay-hoa-hero-rong-1100/1380.webp/.jpg` (preload) |
-| Hero mobile | Ảnh gốc `4255715f-…jpg` vuông, có điểm cắt riêng | `thay-hoa-hero-640/960.webp/.jpg` (preload) |
-| Hoạ tiết lá số trên hero | `ảnh mới tinh xảo hơn/1.png` (lá số khắc đồng, nền trong suốt) | `la-so-khac-dong-hero-600/900.webp` |
-| Người dạy (nửa trái) | Ảnh gốc `98b57eb6-…jpg` | `thay-hoa-ban-lam-viec-800/1200.webp/.jpg` (lazy-load) |
-| Mở phần Nội dung | Hình minh hoạ SVG: lá số trên giấy dó, đặt trên bàn gỗ | `la-so-khac.svg` (lazy-load) |
-| Banner đầu khối đăng ký | `ảnh mới tinh xảo hơn/2.png` (gỗ tối bên trái, giấy dó có lá số in chìm bên phải) | `banner-dang-ky-tu-vi-v2-1000/1672.webp/.jpg` |
+| Nền hero (tường tối, bản khắc lá số bên phải) | `hero.png` | `nen-hero-1000/1672.webp`, `-1672.jpg` |
+| Ảnh chính cạnh form | `ảnh ngày 3-12/1.png`: Thầy Hoà đọc sách trong thư phòng tím. Đã so với ảnh gốc `4255715f`: cùng gương mặt | `thay-hoa-thu-phong-900/1400.webp`, `-1400.jpg` (preload) |
+| Hoạ tiết lá số phía sau ảnh | `ảnh mới tinh xảo hơn/1.png` (đã tô lại nét) | `la-so-khac-dong-hero-600/900.webp` |
+| Học được gì | `ảnh ngày 3-12/3.png`: lá số giấy dó trên bàn gỗ, cạnh nghiên mực | `hoc-duoc-gi-800/1200.webp`, `-1200.jpg` (lazy-load) |
+| Người dạy | Ảnh gốc `98b57eb6-…jpg` (ngồi bàn làm việc) | `thay-hoa-ban-lam-viec-800/1200.webp/.jpg` (lazy-load) |
+| Đoạn chốt | `ảnh ngày 3-12/2.png`: banner tím, mép phải là giấy dó có lá số và hoa thị | `banner-chot-1000/1672.webp`, `-1672.jpg` |
 | Favicon | Ấn "紫" màu son | `favicon.svg` |
 
-- Ảnh chỉ được cắt khung và thu nhỏ, không chỉnh khuôn mặt. Cả hai ảnh thật được chỉnh màu nhẹ cho đồng bộ: giảm bớt sắc xanh lá của cây, ấm hơn một chút, giữ màu da tự nhiên.
-- Điểm cắt chân dung được đặt riêng cho từng màn hình bằng `object-position` trong `styles.css`:
-  - Hero desktop: `26% 22%`. Hero mobile: `30% 18%`.
-  - Người dạy desktop: `55% 32%`. Người dạy mobile: `58% 28%`.
+- Mép mọi ảnh chạm nền đều tan dần bằng CSS `mask-image`, không còn đường ráp cứng.
+- Điểm cắt ảnh nằm trong `styles.css`, viết theo cú pháp `object-position`:
+  - ảnh chính: desktop `66% 30%`, mobile `64% 26%` (khung 4:3);
+  - ảnh người dạy: desktop `55% 32%`, mobile `58% 28%`.
 - **Bảng màu** nằm trong biến CSS ở đầu `styles.css`:
-  - tím mực `--ink #160F22`, tím mận `--plum #2C1C3B`, tím hoa cà `--lilac #C6ACDD`
-  - hoa cà pha ngà `--lilac-ivory #F2EAF5`, ngà ánh tím `--ivory #F6EFF7`
-  - vàng kim cổ `--gold #C6A35E`, vàng bắt sáng `--gold-hi #F0D79A`
+  - tím mực `--ink #160F22`, tím mận `--plum #2C1C3B`, tím hoa cà `--lilac #C6ACDD`;
+  - hoa cà pha ngà `--lilac-ivory #F2EAF5`, ngà `--ivory #F6EFF7`;
+  - vàng kim `--gold #C6A35E` và `--gold-hi #F0D79A`, chỉ dùng cho "2027", nút CTA và giá.
 
-  Vàng chỉ dùng cho "2027", nút CTA và giá trên thanh đăng ký. Nhãn nhỏ và chi tiết phụ dùng tím hoa cà.
-  Hoạ tiết lá số đã được tô lại: viền kép và hoa thị bắt sáng, lưới 12 cung dịu hơn, không còn viền màu dư.
-- Mép ảnh nào chạm nền đều tan dần bằng CSS `mask-image`: hero (trái và đáy), ảnh minh hoạ, ảnh giảng viên (phải, trên, dưới) và banner đăng ký (trên và đáy, tan vào đúng màu nền form). Chỗ nền giấy chuyển sang nền mực có lớp ánh sáng và vân sợi kéo qua mép nối.
-- Hiệu ứng mở màn của hero dài khoảng 1 giây và chạy một lần: "Tự xem vận" hiện lên, rồi "2027" hiện sắc đồng kèm một vệt sáng lướt qua, cuối cùng là dòng phụ.
-  CTA và học phí hiển thị ngay. Hiệu ứng chỉ bật khi có JavaScript và người xem không chọn giảm chuyển động (class `anim` trên thẻ `<html>`).
-- Ảnh hero gốc chỉ có 960 px. Nếu có bản gốc lớn hơn (từ 1600 px), hãy xuất lại `thay-hoa-hero-960/1440` để ảnh nét hơn trên màn hình lớn.
-
-**Thêm ảnh hậu cảnh ChatGPT (lớp riêng, chỉnh độc lập với chân dung).** Đặt tệp vào `assets/`, rồi điền vào `config.js`:
+**Thêm video giới thiệu** (`config.js` → `video`):
 ```js
-images: {
-  heroBackdrop: "assets/hero-hau-canh.webp",  // thư phòng phía sau chân dung hero
-  registerBand: "assets/dai-giay-do.webp",    // dải ngang giấy dó trước khối đăng ký
+video: {
+  youtube: "https://www.youtube.com/watch?v=XXXXXXXXXXX", // hoặc để "" và dùng src
+  src: "",          // tệp tự lưu, ví dụ "assets/video-gioi-thieu.mp4"
+  poster: "",       // ảnh bìa; để trống thì dùng ảnh chân dung hiện tại
+  label: "Xem video giới thiệu",
 }
 ```
-Lớp chuyển tối về phía chữ vẫn nằm trên ảnh, nên chữ vẫn đọc được.
-Ảnh dải đăng ký nên có vùng tối hoặc trống ở nửa trái, vì tiêu đề nằm ở đó.
+Khi có video, ảnh chân dung thành ảnh bìa, kèm nút "Xem video giới thiệu". Video chỉ tải và phát khi người xem tự bấm.
+YouTube phát qua tên miền `youtube-nocookie.com`. Khi chưa có video, trang hiện ảnh tĩnh kèm phần giới thiệu ngắn về Thầy Hoà.
 
-**Thay hình minh hoạ lá số bằng ảnh chụp thật** (cận cảnh giấy, mực, bàn gỗ, ảnh ngang khoảng 3:2): đặt tệp `assets/can-canh-la-so.webp`,
-rồi sửa `src` của thẻ `<img>` trong `.story__plate` ở `index.html`.
-
-**Thay ảnh chân dung:** giữ nguyên tên tệp, hoặc sửa `src`/`srcset` trong `index.html`.
+**Lớp ảnh nền thay thế** (không bắt buộc): điền `images.heroBackdrop` hoặc `images.registerBand` trong `config.js`. Ảnh này thay cho nền hero hoặc nền đoạn chốt.
 
 ## 2. Cập nhật lịch, học phí, liên hệ (`config.js`)
 
