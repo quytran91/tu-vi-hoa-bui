@@ -30,6 +30,10 @@ window.SITE_CONFIG = {
 
   // ---- Liên hệ & thanh toán --------------------------------------------
   zaloAssistant: "0785279314",
+  // Link Zalo chính thức của TRỢ LÝ (dạng https://zalo.me/...). Để "" thì trang chỉ hiện số + nút sao chép.
+  // TUYỆT ĐỐI không đặt link nhóm Zalo kín của lớp ở đây hay bất kỳ đâu trong repo:
+  // file này công khai; trợ lý chỉ gửi link nhóm sau khi đối chiếu học phí.
+  zaloAssistantUrl: "",
   bank: {
     name: "VietinBank",
     accountNumber: "109868250829",

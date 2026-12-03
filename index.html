@@ -82,6 +82,7 @@
           <div class="hero__actions">
             <a class="btn btn--gold" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
             <p class="hero__price"><span><span data-bind="sessions">2</span> buổi Zoom</span><span class="dot" aria-hidden="true">·</span><strong data-bind="fee">500.000đ</strong></p>
+            <p class="hero__note">Có phần thực hành &amp; hỏi đáp trên lá số học viên</p>
           </div>
           <p class="hero__lead">Không cần mất nhiều năm nghiền ngẫm lý thuyết hàn lâm hay thuộc lòng hàng trăm sao phức tạp. Với phương pháp <strong>Đơn giản – Thực tế – Dễ áp dụng</strong>, chỉ sau 2 buổi học, bạn sẽ nắm được bí quyết đọc vị chính mình, nhìn thấu tính cách người đối diện và tự tay giải mã bức tranh vận hạn 2027: đâu là thuận lợi cần nắm bắt, đâu là rủi ro phải chủ động né tránh.</p>
         </div>
@@ -246,6 +247,11 @@
           <p class="eyebrow">ĐĂNG KÝ THAM GIA</p>
           <h2 id="dang-ky-title">Hẹn bạn trong 2 buổi học Zoom</h2>
           <p class="band__lead">Bạn điền thông tin bên dưới để đăng ký. Nếu có điều muốn hỏi về vận hạn năm 2027, bạn có thể ghi lại trong form để thầy giải đáp trong phần giao lưu.</p>
+          <ol class="flow" aria-label="Ba bước đăng ký">
+            <li><span class="flow__no" aria-hidden="true">1</span>Điền thông tin</li>
+            <li><span class="flow__no" aria-hidden="true">2</span>Chuyển khoản <span data-bind="fee">500.000đ</span></li>
+            <li><span class="flow__no" aria-hidden="true">3</span>Nhận lời mời vào nhóm Zalo sau khi được xác nhận</li>
+          </ol>
         </div>
       </div>
 
@@ -278,34 +284,49 @@
             </div>
             <div class="field field--check">
               <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
-              <label for="f-consent">Tôi đồng ý để BTC liên hệ hướng dẫn vào nhóm lớp và gửi tài liệu học tập. <span class="req" aria-hidden="true">*</span></label>
+              <label for="f-consent">Tôi đồng ý để BTC liên hệ qua điện thoại/Zalo về lượt đăng ký này: nhắc hoàn tất học phí, mời vào nhóm lớp và gửi tài liệu học tập. <span class="req" aria-hidden="true">*</span></label>
               <p class="field__err" id="f-consent-err" aria-live="polite"></p>
             </div>
 
             <div class="submit-row">
-              <button class="btn btn--gold btn--block" type="submit" id="f-submit">
-                <span class="btn__label">Đăng ký &amp; thanh toán <span data-bind="fee">500.000đ</span></span>
-              </button>
-              <p class="submit-note">Thanh toán bằng chuyển khoản sau khi gửi đăng ký</p>
+              <div class="submit-row__main">
+                <button class="btn btn--gold" type="submit" id="f-submit">
+                  <span class="btn__label">Gửi đăng ký</span>
+                </button>
+                <p class="submit-fee"><span>Học phí</span> <strong data-bind="fee">500.000đ</strong></p>
+              </div>
+              <p class="submit-note">Bạn sẽ nhận hướng dẫn chuyển khoản ngay sau khi gửi đăng ký</p>
             </div>
             <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
           </form>
 
-          <!-- Hiện sau khi dịch vụ xác nhận đã nhận đăng ký -->
+          <!-- Chỉ hiện sau khi dịch vụ nhận form trả về {"ok": true} (đã lưu). Trạng thái lưu: "Chờ thanh toán". -->
           <div class="success" id="reg-success" hidden tabindex="-1">
-            <p class="success__badge">Đã nhận đăng ký</p>
-            <h3>Cảm ơn <span data-success-name>bạn</span>! Bước tiếp theo là chuyển khoản học phí.</h3>
+            <p class="success__badge">Đã lưu đăng ký</p>
+            <h3>Đã nhận thông tin đăng ký. Bước tiếp theo là chuyển khoản học phí <span data-bind="fee">500.000đ</span>.</h3>
             <dl class="pay-list">
               <div><dt>Số tiền</dt><dd class="gold" data-bind="fee">500.000đ</dd></div>
               <div><dt>Ngân hàng</dt><dd data-bind="bank-name">VietinBank</dd></div>
               <div><dt>Số tài khoản</dt><dd><span class="mono" data-bind="account">109868250829</span>
                 <button type="button" class="btn-copy" data-copy="account">Sao chép số tài khoản</button></dd></div>
               <div><dt>Chủ tài khoản</dt><dd data-bind="holder">BÙI ĐOÀN HOÀ</dd></div>
-              <div><dt>Nội dung</dt><dd><span class="mono" data-success-memo>TV</span>
+              <div><dt>Nội dung chuyển khoản</dt><dd><span class="mono" data-success-memo>TV</span>
                 <button type="button" class="btn-copy" data-copy="memo">Sao chép nội dung</button></dd></div>
             </dl>
             <div class="qr" data-qr hidden><img alt="Mã QR chuyển khoản VietinBank" width="220" height="220"></div>
-            <p>Sau khi chuyển khoản, bạn gửi ảnh giao dịch qua Zalo Trợ lý <a data-bind-zalo-link href="#"><strong data-bind="zalo">0785279314</strong></a>. Trợ lý sẽ đối chiếu giao dịch, xác nhận học phí, mời bạn vào nhóm Zalo lớp học và gửi tài liệu chuẩn bị.</p>
+
+            <div class="zalo-step">
+              <p class="zalo-step__title">Gửi ảnh giao dịch qua Zalo trợ lý</p>
+              <!-- Hiện khi config.zaloAssistantUrl có link Zalo chính thức của trợ lý -->
+              <a class="btn btn--gold" data-zalo-cta href="#" target="_blank" rel="noopener" hidden>Gửi ảnh giao dịch qua Zalo trợ lý</a>
+              <!-- Hiện khi chưa có link: số Zalo + nút sao chép -->
+              <div class="zalo-step__fallback" data-zalo-fallback>
+                <span class="zalo-step__num mono" data-bind="zalo">0785279314</span>
+                <button type="button" class="btn-copy" data-copy="zalo">Sao chép số Zalo</button>
+                <p class="zalo-step__hint">Mở Zalo, tìm số trên rồi gửi ảnh chụp giao dịch cho trợ lý.</p>
+              </div>
+            </div>
+            <p class="success__note">Sau khi đối chiếu giao dịch, trợ lý sẽ mời bạn vào nhóm Zalo kín của lớp và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.</p>
           </div>
         </div>
 
@@ -324,7 +345,7 @@
             <li>Gửi form đăng ký trên trang này.</li>
             <li>Chuyển khoản học phí theo thông tin trên.</li>
             <li>Gửi ảnh giao dịch qua Zalo Trợ lý <a data-bind-zalo-link href="#"><strong data-bind="zalo">0785279314</strong></a>.</li>
-            <li>Trợ lý đối chiếu giao dịch, mời bạn vào nhóm Zalo lớp học và gửi tài liệu chuẩn bị.</li>
+            <li>Sau khi đối chiếu giao dịch, trợ lý mời bạn vào nhóm Zalo kín của lớp và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.</li>
           </ol>
         </aside>
       </div>

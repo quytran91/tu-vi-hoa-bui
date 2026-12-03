@@ -8,6 +8,7 @@ tu-vi-hoa-bui/
 ├── index.html     ← cấu trúc và nội dung các khối
 ├── styles.css     ← giao diện
 ├── config.js      ← MỌI THỨ CẦN CẬP NHẬT: lịch, học phí, Zalo, ngân hàng, MXH, phản hồi, endpoint form
+├── apps-script/Code.gs ← mã dán vào Google Apps Script: nhận form → Google Sheet + trạng thái
 ├── script.js      ← đổ dữ liệu từ config, kiểm tra form, gửi form, sao chép, thanh cố định
 ├── assets/        ← ảnh đã tối ưu
 └── README.md
@@ -90,61 +91,96 @@ Mỗi mục trong `studentFeedback.items` và `communityFeedback.items` có dạ
   Các thẻ mẫu được gắn nhãn “Phản hồi mẫu”. Trên GitHub Pages, tham số `?preview=1` không có tác dụng.
 - Xoá các mục `sample: true` khi đã có đủ phản hồi thật.
 
-## 4. Kết nối form đăng ký
+## 4. Luồng đăng ký, nhận form và theo dõi trạng thái
 
-GitHub Pages chỉ phục vụ file tĩnh nên cần một dịch vụ bên ngoài để nhận form. Trong `config.js`:
-```js
-registration: { type: "apps-script", endpoint: "" }
-```
-Khi `endpoint` còn trống, form hiện thông báo **“Form đăng ký chưa mở”**. Nếu người dùng bấm gửi, trang báo rõ thông tin *chưa được gửi* và giữ nguyên những gì họ đã điền.
-Trang chỉ hiện màn hình thành công khi dịch vụ trả về JSON có `{"ok": true}`.
+### 4.1 Hành trình của khách
 
-### Cách khuyên dùng: Google Apps Script → Google Sheet (miễn phí, dữ liệu nằm ngoài repository)
+1. Khách đến từ TikTok, Fanpage hoặc quảng cáo Facebook. Ngay màn hình đầu, khách thấy khóa học gồm 2 buổi Zoom, học phí 500.000đ, có thực hành và hỏi đáp trên lá số học viên.
+2. Khách bấm **Đăng ký khóa học** (ở hero hoặc trên thanh cố định), trang cuộn xuống khối đăng ký.
+   Đầu khối có ba bước: Điền thông tin → Chuyển khoản 500.000đ → Nhận lời mời vào nhóm Zalo sau khi được xác nhận.
+3. Khách điền họ tên, số Zalo, câu hỏi (không bắt buộc), tick đồng ý để BTC liên hệ về lượt đăng ký, rồi bấm **Gửi đăng ký**.
+4. **Chỉ khi dịch vụ nhận form trả về `{"ok": true}`** (đã ghi vào Google Sheet), trang mới hiện:
+   - Lời báo "Đã nhận thông tin đăng ký. Bước tiếp theo là chuyển khoản học phí 500.000đ."
+   - Thông tin VietinBank, nút **Sao chép số tài khoản** và nút **Sao chép nội dung**. Nội dung chuyển khoản có dạng `TV 0912345678`.
+   - Phần **Gửi ảnh giao dịch qua Zalo trợ lý**. Nếu `config.js` có `zaloAssistantUrl`, đây là một nút mở Zalo. Nếu chưa có, trang hiện số `0785279314` kèm nút sao chép.
+   - Lời nhắc: sau khi đối chiếu, trợ lý mời khách vào nhóm Zalo kín và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.
+5. **Khi gửi lỗi hoặc quá thời gian chờ:** trang báo lỗi, giữ nguyên thông tin đã nhập để khách bấm gửi lại.
+   **Khi chưa có endpoint:** trang báo rõ "Form đăng ký chưa mở" và không gửi gì đi.
 
-1. Tạo một Google Sheet mới, đặt tên `Dang ky Tu Vi 2027`.
-2. Vào **Tiện ích mở rộng → Apps Script**, xoá mã mẫu, rồi dán đoạn sau:
+**Link nhóm Zalo kín không có trong mã công khai** (HTML, JS, `config.js`, README, `apps-script/`). Trợ lý chỉ gửi link nhóm riêng cho từng người sau khi đã đối chiếu học phí.
 
-```js
-const SHEET_NAME = "DangKy";
+### 4.2 Kết nối dịch vụ nhận form (Google Apps Script → Google Sheet)
 
-function doPost(e) {
-  try {
-    const d = JSON.parse(e.postData.contents);
-    if (d.website) return json({ ok: true });            // bẫy spam
-    const name = String(d.name || "").trim().slice(0, 120);
-    const phone = String(d.phone || "").replace(/\D/g, "");
-    if (!name || !/^0\d{9}$/.test(phone) || d.consent !== true) {
-      return json({ ok: false, error: "invalid" });
-    }
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(["Thời gian", "Họ tên", "SĐT Zalo", "Câu hỏi 2027", "Nội dung CK", "Học phí", "Trang", "Đã đối chiếu"]);
-    }
-    const safe = v => (/^[=+\-@]/.test(v) ? "'" + v : v); // chống chèn công thức
-    sh.appendRow([new Date(), safe(name), "'" + phone, safe(String(d.question || "").slice(0, 2000)),
-                  "TV " + phone, d.fee, d.page, ""]);
-    return json({ ok: true });
-  } catch (err) {
-    return json({ ok: false, error: String(err) });
-  }
-}
+Mã nằm sẵn trong [`apps-script/Code.gs`](apps-script/Code.gs). Tệp này chỉ để sao chép vào Apps Script, trang web không chạy nó.
 
-function json(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-```
+1. Tạo một Google Sheet mới, ví dụ đặt tên `Đăng ký Tử Vi 2027`.
+2. Vào **Tiện ích mở rộng → Apps Script**, xoá mã mẫu, dán toàn bộ nội dung `Code.gs`, rồi bấm **Lưu**.
+3. Chọn hàm `caiDatBang` và bấm **Chạy**, cấp quyền khi được hỏi.
+   Hàm này tạo tiêu đề cột, danh sách trạng thái thả xuống, màu theo trạng thái và bộ lọc.
+4. Bấm **Triển khai → Tùy chọn triển khai mới → Ứng dụng web**.
+   - **Thực thi dưới dạng:** Tôi.
+   - **Người có quyền truy cập:** Bất kỳ ai.
+5. Sao chép URL dạng `https://script.google.com/macros/s/…/exec` rồi dán vào `config.js` ở `registration.endpoint`.
+6. Mỗi lần sửa `Code.gs`, vào **Quản lý triển khai → Chỉnh sửa → Phiên bản mới**.
 
-3. Bấm **Triển khai → Tùy chọn triển khai mới → Loại: Ứng dụng web**.
-   *Thực thi dưới dạng:* **Tôi**. *Người có quyền truy cập:* **Bất kỳ ai**. Bấm **Triển khai** và cấp quyền.
-4. Sao chép URL dạng `https://script.google.com/macros/s/…/exec` rồi dán vào `registration.endpoint`.
-5. Mỗi lần sửa mã Apps Script, vào **Quản lý triển khai → Chỉnh sửa → Phiên bản mới** để URL cũ dùng mã mới.
+Học phí trong Sheet do máy chủ ghi (500.000), không lấy từ trình duyệt. Nếu đổi học phí, sửa cả `config.js` lẫn dòng `500000` trong `Code.gs`.
 
-Trang gửi dữ liệu với `Content-Type: text/plain` để Apps Script nhận được mà không bị chặn CORS.
-URL web app không phải khoá bí mật nên để trong `config.js` không sao. Đừng đặt mật khẩu hay token vào `config.js`.
+### 4.3 Trạng thái trong Google Sheet (nơi trợ lý quản lý)
+
+| Trạng thái | Khi nào | Ai đổi |
+|---|---|---|
+| **Chờ thanh toán** | Tự động, ngay khi form được lưu. Mọi lượt mới đều bắt đầu ở đây. | Máy chủ |
+| **Đã xác nhận học phí** | Khi trợ lý đã đối chiếu **đúng số tiền 500.000đ** và **đúng nội dung `TV + SĐT`** trên sao kê VietinBank. Cột "Ngày xác nhận học phí" tự điền. | Trợ lý |
+| **Đã mời vào nhóm Zalo** | Sau khi trợ lý đã gửi lời mời vào nhóm kín. Cột "Ngày mời nhóm Zalo" tự điền. **Bảng chặn trạng thái này nếu chưa xác nhận học phí.** | Trợ lý |
+| Huỷ / không tiếp tục | Khách báo không học nữa, hoặc đăng ký trùng. | Trợ lý |
+
+Những việc **không** làm đổi trạng thái: khách gửi form, khách bấm sao chép số tài khoản, khách mở Zalo hay gửi ảnh chụp.
+Ảnh chụp chỉ là căn cứ để trợ lý đi đối chiếu. Học phí chỉ được xác nhận sau khi trợ lý thấy tiền về tài khoản.
+
+**Đăng ký trùng:** cùng một số điện thoại có thể gửi form nhiều lần. Trợ lý lọc theo cột "SĐT Zalo", giữ dòng mới nhất và đặt các dòng còn lại là "Huỷ / không tiếp tục".
+
+### 4.4 Nhắc hoàn tất đăng ký (làm thủ công, chưa có công cụ tự động)
+
+Mỗi sáng và mỗi tối, trợ lý làm như sau:
+
+1. Bật bộ lọc cột **Trạng thái = Chờ thanh toán**.
+2. Với từng dòng đã đăng ký quá khoảng 12 giờ mà chưa thấy tiền về, nhắn Zalo hoặc gọi vào đúng số khách đã để lại. Khách đã đồng ý cho BTC liên hệ về lượt đăng ký này, nên chỉ nhắc nội dung liên quan đến lượt đăng ký.
+   Mẫu tin nhắn: *"Chào anh/chị [tên], Tử Vi Hoà Bùi đã nhận đăng ký khóa 2 buổi Zoom. Anh/chị chuyển 500.000đ vào VietinBank 109868250829 (BÙI ĐOÀN HOÀ), nội dung TV [SĐT], rồi gửi ảnh giao dịch qua Zalo này giúp em nhé."*
+3. Chọn các dòng vừa nhắc, rồi bấm menu **Tử Vi Hoà Bùi → Ghi nhận đã nhắc**. Bảng tự tăng "Số lần nhắc" và ghi "Lần nhắc gần nhất".
+   Lệnh này bỏ qua các dòng không còn ở trạng thái "Chờ thanh toán".
+4. **Dừng nhắc** ngay khi dòng đã sang "Đã xác nhận học phí". Không nhắc quá 2–3 lần cho mỗi lượt. Nếu khách xin dừng, ghi vào "Ghi chú trợ lý" và đặt "Huỷ / không tiếp tục".
+
+### 4.5 Nguồn khách (UTM)
+
+Khi URL có `utm_source`, `utm_medium` hoặc `utm_campaign`, trang lưu lại các giá trị này trong phiên truy cập và gửi kèm lượt đăng ký, vào các cột cùng tên trong Sheet. Nếu URL không có UTM, các cột này để trống.
+
+Ba link mẫu để dán:
+
+- **TikTok Bio:**
+  `https://quytran91.github.io/tu-vi-hoa-bui/?utm_source=tiktok&utm_medium=bio&utm_campaign=khoa-2027`
+- **Fanpage** (nút trên trang hoặc bài ghim):
+  `https://quytran91.github.io/tu-vi-hoa-bui/?utm_source=facebook&utm_medium=fanpage&utm_campaign=khoa-2027`
+- **Facebook Ads:**
+  `https://quytran91.github.io/tu-vi-hoa-bui/?utm_source=facebook&utm_medium=paid&utm_campaign=khoa-2027-ads`
+  Có thể đổi phần sau `utm_campaign=` theo tên chiến dịch.
+
+### 4.6 Đo lường
+
+Trang hiện chưa gắn Facebook Pixel, TikTok Pixel hay Google Analytics. Mã đã có sẵn một điểm đo `registration_saved`, **chỉ chạy sau khi máy chủ xác nhận đã lưu**:
+
+- phát sự kiện `tvhb:registration_saved` trên `window`;
+- đẩy vào `dataLayer` nếu có;
+- gọi `fbq('track','Lead')` hoặc `ttq.track('SubmitForm')` nếu sau này gắn Pixel.
+
+Trang không gửi sự kiện nào khi khách sao chép số tài khoản hay mở Zalo. Kết quả thanh toán đã đối chiếu lấy từ cột Trạng thái trong Sheet, không đo trên trang web.
+
+### 4.7 Phạm vi nội dung công khai
+
+Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Zoom). Các khóa Tử Vi Cơ Bản, Tử Vi Cải Vận và Tử Vi Chuyên Sâu được giới thiệu sau lớp, không đưa bảng giá hay CTA của các khóa đó lên trang này.
 
 ### Cách khác: Formspree
-Tạo form trên formspree.io, rồi đặt `type: "formspree"` và `endpoint: "https://formspree.io/f/xxxx"`. Formspree trả về `{"ok": true}` nên trang hoạt động ngay.
+
+Đặt `type: "formspree"` và `endpoint: "https://formspree.io/f/xxxx"`. Formspree không có cột Trạng thái hay chặn sai thứ tự như Sheet, nên trợ lý phải tự theo dõi ở nơi khác. Vì vậy nên dùng Apps Script.
 
 ## 5. Bật GitHub Pages
 
@@ -155,6 +191,22 @@ Tạo form trên formspree.io, rồi đặt `type: "formspree"` và `endpoint: "
 **Chạy thử trên máy:** trong thư mục này, chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
 
 ## 6. Đã kiểm tra
+- **Luồng đăng ký (03/12/2026)**, Chrome headless ở 1440 px và 390 px, có giả lập dịch vụ nhận form:
+  - CTA ở hero và trên thanh cố định đều cuộn đến form và đặt con trỏ vào ô Họ tên.
+  - Bỏ trống thì hiện 3 lỗi tiếng Việt. Sửa xong một ô rồi bấm ngay vào checkbox vẫn tick được: đã sửa lỗi form tự nhảy khi kiểm tra lại.
+  - Chưa có endpoint: báo "Form đăng ký chưa mở", không gửi gì đi, giữ dữ liệu đã nhập.
+  - Dịch vụ trả lỗi: báo lỗi, giữ cả 3 ô đã nhập, nút "Gửi đăng ký" bấm lại được, không phát sự kiện đo.
+    Gửi lại thành công: hiện đúng lời báo, nội dung chuyển khoản `TV 0912345678`, phát sự kiện `registration_saved` đúng 1 lần.
+  - Sao chép nội dung, số tài khoản và số Zalo đều ghi đúng vào clipboard. Các thao tác này không phát sự kiện nào.
+  - Chưa có `zaloAssistantUrl`: hiện số Zalo và nút sao chép. Có link thì hiện nút "Gửi ảnh giao dịch qua Zalo trợ lý", mở tab mới.
+  - UTM từ URL được gửi kèm lượt đăng ký. URL không có UTM thì các trường này để trống. Trình duyệt không gửi trường trạng thái nào.
+  - Quét mã công khai không thấy link nhóm Zalo nào.
+- **`apps-script/Code.gs`** chạy thử với một Google Sheet giả lập trong Node:
+  - Lượt mới luôn ở "Chờ thanh toán" với học phí 500.000, kể cả khi trình duyệt cố gửi trạng thái hoặc học phí khác.
+  - Số điện thoại sai hoặc không đồng ý thì bị từ chối.
+  - Bảng chặn "Đã mời vào nhóm Zalo" khi chưa xác nhận học phí, và tự điền ngày xác nhận, ngày mời.
+  - Nội dung có công thức Sheet (ví dụ `=HYPERLINK`) được lưu thành chữ thường.
+  - **Chưa chạy trên Google Apps Script thật.**
 - Bản thiết kế lại (02/12/2026) đã render ở 1440 px và 390 px, có ảnh chụp toàn trang trong thư mục `../anh-chup-demo/`. Không tràn ngang.
   Ở 390 px, nút đăng ký nằm ở 534–586 px, trong màn hình đầu tiên (844 px), và mặt Thầy Hoà nằm trọn trong khung.
 - Ở 390 px và 1440 px (Chrome headless):
@@ -174,7 +226,9 @@ Tạo form trên formspree.io, rồi đặt `type: "formspree"` và `endpoint: "
 - CSS có hỗ trợ `prefers-reduced-motion` (tắt cuộn mượt và hiệu ứng chuyển động), nhưng phần này chưa được kiểm tra trên trình duyệt.
 
 ## 7. Còn cần điền để mở đăng ký thật
-- [ ] `registration.endpoint`: URL Apps Script hoặc Formspree. **Đây là việc bắt buộc.**
+- [ ] `registration.endpoint`: URL Apps Script (mục 4.2). **Đây là việc bắt buộc.**
+- [ ] `zaloAssistantUrl`: link Zalo chính thức của trợ lý (không bắt buộc). Đây không phải link nhóm kín.
+- [ ] Trợ lý nắm quy trình trạng thái và nhắc ở mục 4.3–4.4.
 - [ ] `schedule.dates`: ngày học chính thức.
 - [ ] `social.tiktok`, `social.fanpage`: URL thật (nếu muốn hiện).
 - [ ] Phản hồi thật đã được duyệt (kèm `sourceUrl` nếu có).

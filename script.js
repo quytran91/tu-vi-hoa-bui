@@ -46,10 +46,38 @@
     var k = el.getAttribute("data-bind");
     if (k in binds) el.textContent = binds[k];
   });
+  var zaloUrl = isHttpUrl(C.zaloAssistantUrl) && /^https:/.test(C.zaloAssistantUrl) ? C.zaloAssistantUrl : "";
   $$("[data-bind-zalo-link]").forEach(function (a) {
-    a.href = "https://zalo.me/" + String(C.zaloAssistant).replace(/\D/g, "");
-    a.target = "_blank"; a.rel = "noopener";
+    if (zaloUrl) { a.href = zaloUrl; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("href"); a.classList.add("is-plain"); }
   });
+  var zaloCta = $("[data-zalo-cta]"), zaloFallback = $("[data-zalo-fallback]");
+  if (zaloUrl && zaloCta) { zaloCta.href = zaloUrl; zaloCta.hidden = false; if (zaloFallback) zaloFallback.hidden = true; }
+
+  /* ---------- Nguồn khách (UTM) ---------- */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+  var utm = (function () {
+    var out = {}, q = new URLSearchParams(location.search), stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem("tvhb_utm") || "{}") || {}; } catch (e) { stored = {}; }
+    var fromUrl = UTM_KEYS.some(function (k) { return q.get(k); });
+    UTM_KEYS.forEach(function (k) {
+      var v = fromUrl ? (q.get(k) || "") : (stored[k] || "");
+      out[k] = String(v).replace(/[^\w\-.~+ ]/g, "").slice(0, 100);
+    });
+    if (fromUrl) { try { sessionStorage.setItem("tvhb_utm", JSON.stringify(out)); } catch (e) { /* bỏ qua */ } }
+    return out;
+  })();
+
+  /* ---------- Đo lường: chỉ báo "đã gửi đăng ký" SAU KHI dịch vụ xác nhận đã lưu ----------
+     Không có sự kiện nào cho thanh toán ở trang này: học phí chỉ được xác nhận
+     khi trợ lý đối chiếu trong bảng đăng ký. */
+  function trackRegistrationSaved() {
+    var detail = { event: "registration_saved", course_fee: C.fee, utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign };
+    try { window.dispatchEvent(new CustomEvent("tvhb:registration_saved", { detail: detail })); } catch (e) { /* bỏ qua */ }
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+    if (typeof window.fbq === "function") window.fbq("track", "Lead");
+    if (typeof window.ttq === "object" && window.ttq && typeof window.ttq.track === "function") window.ttq.track("SubmitForm");
+  }
 
   /* ---------- Ảnh trang trí tuỳ chọn ---------- */
   var IMG = C.images || {};
@@ -191,9 +219,10 @@
     var btn = e.target.closest("[data-copy]");
     if (!btn) return;
     var kind = btn.getAttribute("data-copy");
-    var text = kind === "account" ? C.bank.accountNumber : lastMemo;
+    var text = kind === "account" ? C.bank.accountNumber : kind === "zalo" ? String(C.zaloAssistant) : lastMemo;
+    var said = { account: "Đã sao chép số tài khoản ", zalo: "Đã sao chép số Zalo trợ lý ", memo: "Đã sao chép nội dung: " };
     copyText(text).then(function () {
-      showToast(kind === "account" ? "Đã sao chép số tài khoản " + text : "Đã sao chép nội dung: " + text);
+      showToast((said[kind] || "Đã sao chép: ") + text);
     }, function () {
       showToast("Không sao chép được, bạn vui lòng chép tay: " + text);
     });
@@ -235,13 +264,21 @@
       setError(phone, "f-phone-err", "Số điện thoại chưa đúng. Vui lòng nhập số Việt Nam bắt đầu bằng 0 hoặc +84, ví dụ 0912 345 678."); ok = false; first = first || phone;
     } else setError(phone, "f-phone-err", "");
     if (!consent.checked) {
-      setError(consent, "f-consent-err", "Vui lòng đánh dấu đồng ý để BTC liên hệ hướng dẫn vào lớp."); ok = false; first = first || consent;
+      setError(consent, "f-consent-err", "Vui lòng đánh dấu đồng ý để BTC liên hệ về lượt đăng ký."); ok = false; first = first || consent;
     } else setError(consent, "f-consent-err", "");
     if (first) first.focus();
     return ok;
   }
+  // Khi rời một ô đang báo lỗi: chỉ kiểm tra lại đúng ô đó, không chuyển con trỏ sang ô khác
+  // (tránh form tự nhảy khiến cú bấm tiếp theo, ví dụ vào checkbox, bị trượt).
+  function recheck(n) {
+    var el = form[n], v = el.value.trim();
+    if (n === "name") setError(el, "f-name-err", v.length >= 2 ? "" : "Vui lòng nhập họ và tên.");
+    if (n === "phone") setError(el, "f-phone-err", !v ? "Vui lòng nhập số điện thoại dùng Zalo." : phoneValid(v) ? "" : "Số điện thoại chưa đúng. Vui lòng nhập số Việt Nam bắt đầu bằng 0 hoặc +84, ví dụ 0912 345 678.");
+  }
   ["name", "phone"].forEach(function (n) {
-    form[n].addEventListener("blur", function () { if (form[n].getAttribute("aria-invalid")) validate(); });
+    form[n].addEventListener("input", function () { if (form[n].getAttribute("aria-invalid")) recheck(n); });
+    form[n].addEventListener("blur", function () { if (form[n].getAttribute("aria-invalid")) recheck(n); });
   });
   form.consent.addEventListener("change", function () { if (form.consent.checked) setError(form.consent, "f-consent-err", ""); });
 
@@ -298,7 +335,10 @@
       course: C.courseName,
       fee: C.fee,
       transferMemo: C.bank.transferPrefix + " " + phone,
-      page: location.href.split("#")[0],
+      page: location.origin + location.pathname,
+      utm_source: utm.utm_source,
+      utm_medium: utm.utm_medium,
+      utm_campaign: utm.utm_campaign,
       submittedAt: new Date().toISOString(),
     };
 
@@ -310,8 +350,9 @@
     send(payload).then(function () {
       lastMemo = payload.transferMemo;
       $("[data-success-memo]").textContent = lastMemo;
-      $("[data-success-name]").textContent = payload.name;
       form.hidden = true;
+      var closed = $("[data-form-closed]"); if (closed) closed.hidden = true;
+      trackRegistrationSaved();
       var ok = $("#reg-success");
       ok.hidden = false;
       ok.focus();
