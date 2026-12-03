@@ -36,7 +36,7 @@ Trên mobile, thứ tự là tiêu đề → nút cuộn đến form → ảnh h
 | Nền hero (tường tối, bản khắc lá số bên phải) | `hero.png` | `nen-hero-1000/1672.webp`, `-1672.jpg` |
 | Ảnh chính cạnh form | `ảnh ngày 3-12/1.png`: Thầy Hoà đọc sách trong thư phòng tím. Đã so với ảnh gốc `4255715f`: cùng gương mặt | `thay-hoa-thu-phong-900/1400.webp`, `-1400.jpg` (preload) |
 | Hoạ tiết lá số phía sau ảnh | `ảnh mới tinh xảo hơn/1.png` (đã tô lại nét) | `la-so-khac-dong-hero-600/900.webp` |
-| Học được gì | `ảnh ngày 3-12/3.png`: lá số giấy dó trên bàn gỗ, cạnh nghiên mực | `hoc-duoc-gi-800/1200.webp`, `-1200.jpg` (lazy-load) |
+| Học được gì | `Quý Trần chat gpt/tinh-vat-la-so-tu-vi-chu-han.png`: lá số chữ Hán phồn thể 紫微斗數 trên giấy dó, cạnh nghiên mực | `la-so-chu-han-800/1200/1448.webp`, `-1200.jpg` (lazy-load) |
 | Người dạy | Ảnh gốc `98b57eb6-…jpg` (ngồi bàn làm việc) | `thay-hoa-ban-lam-viec-800/1200.webp/.jpg` (lazy-load) |
 | Đoạn chốt | `ảnh ngày 3-12/2.png`: banner tím, mép phải là giấy dó có lá số và hoa thị | `banner-chot-1000/1672.webp`, `-1672.jpg` |
 | Favicon | Ấn "紫" màu son | `favicon.svg` |

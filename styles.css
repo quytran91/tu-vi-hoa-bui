@@ -229,13 +229,16 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
 .learn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--plum-rgb), 0), rgba(var(--plum-rgb), .28)); }
 .learn__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .learn__img { margin: 0 0 0 calc(-1 * var(--gutter) + 1.25rem); }
+/* Mép tan nhẹ, hẹp: viền vàng, chữ sát mép giấy và nghiên mực vẫn rõ; sắc tím chỉ ở vùng giao */
+.learn__img { position: relative; }
 .learn__img img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 8%, #000 88%, transparent 100%);
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, #000 4%, #000 96%, rgba(0,0,0,.25) 100%), linear-gradient(180deg, rgba(0,0,0,.25) 0%, #000 4%, #000 96%, rgba(0,0,0,.25) 100%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 86%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 8%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0%, #000 4%, #000 96%, rgba(0,0,0,.25) 100%), linear-gradient(180deg, rgba(0,0,0,.25) 0%, #000 4%, #000 96%, rgba(0,0,0,.25) 100%);
           mask-composite: intersect;
 }
+.learn__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 28px 6px rgba(var(--lilac-rgb), .28); }
 .learn__text h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; margin-bottom: 1.8rem; text-wrap: balance; }
 .benefits { list-style: none; margin: 0; padding: 0; counter-reset: b; }
 .benefits li { position: relative; padding: 1.05rem 0 1.05rem 2.4rem; border-top: 1px solid var(--paper-line); counter-increment: b; }
