@@ -40,10 +40,12 @@ window.SITE_CONFIG = {
   // ---- Đăng ký qua Google Form (luồng chính từ 04/12/2026) ---------------
   // Landing → Google Form → khách bấm link trong thông báo xác nhận → thank-you.html
   googleForm: {
+    // Form "Đăng ký khóa Tử Vi 2027 — 2 buổi Zoom" (đã xuất bản 04/12/2026) — chỉ dùng làm nút dự phòng
+    // khi registration.endpoint còn trống.
     // Link công khai DÀNH CHO NGƯỜI ĐIỀN (nút "Gửi" trong Google Forms → biểu tượng liên kết),
     // dạng https://docs.google.com/forms/d/e/…/viewform hoặc https://forms.gle/…
     // Để "" thì nút đăng ký ẩn và trang báo "Form đăng ký đang được cập nhật".
-    url: "",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeL1CYQdz6S78JZKbgbsImxIECIbSxwW_lDgnDvNDc4JQlCCA/viewform",
   },
 
   // ---- Zalo hỗ trợ (dùng ở thank-you.html) --------------------------------
@@ -80,7 +82,7 @@ window.SITE_CONFIG = {
   // khi máy chủ trả về {"ok": true} (đã ghi vào Google Form).
   registration: {
     type: "apps-script",
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbx2pGc2PcglIfWIZP_V4rLe0W8fekVszkirZcjpeSBmU4hCzjD98fjcy_AslyTe3nbUMQ/exec",
     timeoutMs: 25000, // Apps Script lần đầu có thể chậm vài giây
   },
 
