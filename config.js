@@ -37,12 +37,21 @@ window.SITE_CONFIG = {
   // ---- Học phí ----------------------------------------------------------
   fee: 500000, // đơn vị: đồng
 
-  // ---- Liên hệ & thanh toán --------------------------------------------
-  zaloAssistant: "0785279314",
-  // Link Zalo chính thức của TRỢ LÝ (dạng https://zalo.me/...). Để "" thì trang chỉ hiện số + nút sao chép.
+  // ---- Đăng ký qua Zalo (luồng chính) -----------------------------------
+  // Khách bấm "Nhắn Zalo để đăng ký" → mở Zalo của người hỗ trợ, người hỗ trợ hướng dẫn đóng học phí và vào lớp.
+  zalo: {
+    // Link mở Zalo trực tiếp, CHỈ điền khi đã xác nhận đúng tài khoản (ví dụ "https://zalo.me/…").
+    // Để "" thì mọi nút "Nhắn Zalo để đăng ký" cuộn đến khối QR cuối trang.
+    url: "http://zaloapp.com/qr/p/1gkhg6prw7wk5", // đã xác nhận ngày 04/12/2026 — trùng nội dung mã QR
+    qr: "assets/zalo-qr.jpg",            // ảnh QR thật của tài khoản hỗ trợ (giữ nguyên, không chỉnh ảnh)
+    label: "Hỗ trợ đăng ký qua Zalo",    // tên hiển thị công khai
+    phone: "",                           // số Zalo hiển thị công khai — chỉ điền khi đã xác nhận
+  },
   // TUYỆT ĐỐI không đặt link nhóm Zalo kín của lớp ở đây hay bất kỳ đâu trong repo:
-  // file này công khai; trợ lý chỉ gửi link nhóm sau khi đối chiếu học phí.
-  zaloAssistantUrl: "",
+  // file này công khai; người hỗ trợ chỉ gửi link nhóm sau khi đối chiếu học phí.
+
+  // Thông tin ngân hàng: KHÔNG còn hiện trên trang (người hỗ trợ gửi qua Zalo).
+  // Giữ lại để form gửi kèm nội dung chuyển khoản gợi ý "TV + SĐT" vào bảng đăng ký.
   bank: {
     name: "VietinBank",
     accountNumber: "109868250829",

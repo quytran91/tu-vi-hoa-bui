@@ -128,7 +128,27 @@ p { margin: 0 0 1em; }
 .hero__facts { display: flex; flex-wrap: wrap; gap: .35rem 0; margin: 0; font-size: 15px; color: var(--ivory-dim); }
 .hero__facts > span + span::before { content: "·"; margin: 0 .75rem; color: var(--lilac); }
 .hero__facts strong { color: var(--gold-hi); font: 600 1.3rem/1 var(--serif); }
-.hero__cta { display: none; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.3rem; margin-top: 1.6rem; }
+.hero__zalo-note { margin: 0; font-size: 14.5px; color: var(--ivory-dim); max-width: 26rem; }
+/* Nút Zalo */
+.btn--zalo { gap: .65rem; }
+.zalo-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--gold-hi); font: 700 12px/1 var(--sans); flex: none; }
+.btn--ink .zalo-dot { background: var(--gold); color: var(--ink); }
+.btn--sm .zalo-dot { width: 20px; height: 20px; font-size: 11px; }
+/* Thông tin khóa học cạnh ảnh */
+.info-card {
+  position: relative; padding: clamp(1.4rem, 2.6vw, 2.2rem);
+  background: linear-gradient(180deg, rgba(var(--plum-rgb), .82), rgba(var(--ink-rgb), .92));
+  border: 1px solid rgba(var(--lilac-rgb), .22); backdrop-filter: blur(6px);
+}
+.info-card__title { font-size: clamp(1.6rem, 2.3vw, 2rem); margin-bottom: 1rem; }
+.info-card__list { margin: 0 0 1.5rem; border-top: 1px solid var(--line-soft); }
+.info-card__list > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+.info-card__list dt { color: var(--lilac); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding-top: .2rem; }
+.info-card__list dd { margin: 0; }
+.info-card__list strong { font: 600 1.45rem/1 var(--serif); color: var(--gold-hi); }
+.info-card .btn--zalo { width: 100%; }
+.info-card__note { margin: .8rem 0 0; font-size: 13.5px; color: var(--ivory-dim); text-align: center; }
 
 .stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; margin-top: clamp(2rem, 3.5vw, 3rem); }
 
@@ -160,7 +180,7 @@ p { margin: 0 0 1em; }
 
 /* Form duy nhất */
 .form-card {
-  position: relative; scroll-margin-top: 16px;
+  position: relative; scroll-margin-top: 16px; max-width: 40rem; margin-inline: auto;
   padding: clamp(1.4rem, 2.6vw, 2.2rem);
   background: linear-gradient(180deg, rgba(var(--plum-rgb), .82), rgba(var(--ink-rgb), .92));
   border: 1px solid rgba(var(--lilac-rgb), .22); backdrop-filter: blur(6px);
@@ -337,7 +357,21 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 7%, #000 16%, #000 70%, rgba(0,0,0,.5) 86%, transparent 100%);
           mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 7%, #000 16%, #000 70%, rgba(0,0,0,.5) 86%, transparent 100%);
 }
-.closing__inner { max-width: var(--wrap); }
+.closing { scroll-margin-top: 0; }
+.closing__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.closing__who { font: italic 500 1.35rem/1.3 var(--serif); color: var(--lilac); margin-bottom: .6rem; }
+.closing__facts { list-style: none; margin: 1.4rem 0 1.8rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: 15px; color: var(--ivory-dim); }
+.closing__facts li::before { content: "◆"; font-size: 8px; vertical-align: .25em; margin-right: .55rem; color: var(--lilac); }
+.closing__facts strong { font: 600 1.3rem/1 var(--serif); color: var(--gold-hi); }
+.closing__phone { margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; color: var(--ivory-dim); }
+/* QR: nền trắng, giữ khoảng trắng quanh mã; KHÔNG phủ màu, bo góc, làm mờ hay mask lên mã */
+.qr-card { justify-self: center; margin: 0; padding: 18px 18px 12px; background: #fff; width: min(100%, 300px); }
+.qr-card img { display: block; width: 100%; height: auto; border-radius: 0; filter: none; -webkit-mask-image: none; mask-image: none; image-rendering: auto; }
+.qr-card figcaption { margin-top: .5rem; text-align: center; font: 500 14px/1.3 var(--sans); color: #1d1d1d; letter-spacing: .02em; }
+.qr-card--sm { width: min(100%, 240px); justify-self: start; margin: 1.2rem 0 0; }
+/* Form tùy chọn cuối trang */
+.lead-form { padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4rem, 7vw, 5.5rem); background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); border-top: 1px solid var(--line-soft); }
+.success .btn--zalo { margin-top: .2rem; }
 .closing h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.05; max-width: 9em; margin-bottom: 1.2rem; }
 .closing__lead { max-width: 32rem; color: var(--ivory-dim); font-weight: 300; }
 .pay-mini { margin: 1.8rem 0 2rem; max-width: 30rem; border-top: 1px solid var(--line-soft); }
@@ -393,7 +427,7 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   .topbar__inner { min-height: 58px; }
   .hero { padding-top: 84px; }
   .hero__backdrop { height: 520px; background-position: 0 0, 0 0, 78% 0, 0 0; }
-  .hero__cta { display: inline-flex; margin-top: 1.4rem; }
+  .hero__actions { margin-top: 1.4rem; }
   .stage { grid-template-columns: 1fr; gap: 1.6rem; margin-top: 2rem; }
   .media__frame { aspect-ratio: 4 / 3; max-height: 44svh; width: 100%; }
   .media__img { object-position: 64% 26%; }
@@ -401,7 +435,8 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   .media__caption { font-size: 14px; }
   .media__more { display: none; }
   .stage { gap: 1.2rem; }
-  .hero__cta { margin-top: 1.2rem; }
+  .closing__inner { grid-template-columns: 1fr; }
+  .qr-card { justify-self: start; }
   .learn__grid, .roadmap { grid-template-columns: 1fr; }
   .learn__img { margin: 0 calc(-1 * var(--gutter) + .25rem); }
   .roadmap__head { position: static; }
@@ -410,8 +445,8 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   .teacher__photo { aspect-ratio: 4 / 4.4; max-height: 78svh; }
   .teacher__photo img {
     object-position: 58% 28%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
-            mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 72%, rgba(0,0,0,.5) 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0%, #000 4%, #000 82%, rgba(0,0,0,.55) 93%, transparent 100%);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0%, #000 4%, #000 82%, rgba(0,0,0,.55) 93%, transparent 100%);
     -webkit-mask-composite: source-over; mask-composite: add;
   }
   .teacher__body { padding: .5rem var(--gutter) 3.5rem; max-width: none; }
@@ -446,7 +481,11 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   .hero__facts { font-size: 14px; flex-direction: column; gap: .2rem; }
   .hero__facts > span::before, .hero__facts > span + span::before { content: "◆"; font-size: 8px; vertical-align: .25em; margin: 0 .6rem 0 0; color: var(--lilac); }
   .kick-more { display: none; }
-  .hero__cta { width: 100%; }
+  .hero__actions .btn { width: 100%; }
+  .hero__zalo-note { text-align: center; width: 100%; }
+  .info-card { padding: 1.3rem 1.15rem; margin-inline: -.35rem; }
+  .info-card__list > div { grid-template-columns: 1fr; gap: .15rem; }
+  .qr-card { justify-self: center; }
   .form-card { margin-inline: -.35rem; padding: 1.3rem 1.15rem; }
   .submit-row__main .btn { flex: 1 1 100%; }
   .submit-fee { flex-basis: 100%; justify-content: center; }
@@ -457,7 +496,10 @@ a.is-plain { color: inherit; text-decoration: none; cursor: text; }
   .pay-list > div, .pay-mini > div, .course-info > div { grid-template-columns: 1fr; gap: .2rem; }
   .sticky-cta__sep { display: none; }
   .sticky-cta__text { flex-direction: column; gap: .1rem; }
-  .sticky-cta__label { font-size: 12.5px; }
+  .sticky-cta__label { display: none; }
+  .sticky-cta__inner { gap: .6rem; }
+  .sticky-cta .btn--sm { white-space: nowrap; padding: 0 .9em; font-size: 13.5px; letter-spacing: .02em; }
+  .sticky-cta__text strong { white-space: nowrap; }
   .sticky-cta__text strong { font-size: 1.2rem; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
 }

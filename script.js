@@ -37,7 +37,7 @@
     tentative: S.timeIsTentative ? "dự kiến" : "",
     dates: dates.length ? dates.map(dateShort).join(" & ") + "/" + dates[0].getFullYear() : "Lịch học sẽ được cập nhật",
     "dates-long": dates.length ? dates.map(dateLong).join("; ") : "lịch cụ thể sẽ được cập nhật",
-    zalo: C.zaloAssistant,
+    "zalo-label": (C.zalo && C.zalo.label) || "Hỗ trợ đăng ký qua Zalo",
     "bank-name": C.bank.name,
     account: C.bank.accountNumber,
     holder: C.bank.accountHolder,
@@ -46,13 +46,6 @@
     var k = el.getAttribute("data-bind");
     if (k in binds) el.textContent = binds[k];
   });
-  var zaloUrl = isHttpUrl(C.zaloAssistantUrl) && /^https:/.test(C.zaloAssistantUrl) ? C.zaloAssistantUrl : "";
-  $$("[data-bind-zalo-link]").forEach(function (a) {
-    if (zaloUrl) { a.href = zaloUrl; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.removeAttribute("href"); a.classList.add("is-plain"); }
-  });
-  var zaloCta = $("[data-zalo-cta]"), zaloFallback = $("[data-zalo-fallback]");
-  if (zaloUrl && zaloCta) { zaloCta.href = zaloUrl; zaloCta.hidden = false; if (zaloFallback) zaloFallback.hidden = true; }
 
   /* ---------- Nguồn khách (UTM) ---------- */
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
@@ -78,6 +71,33 @@
     if (typeof window.fbq === "function") window.fbq("track", "Lead");
     if (typeof window.ttq === "object" && window.ttq && typeof window.ttq.track === "function") window.ttq.track("SubmitForm");
   }
+
+  function trackZalo(how) {
+    var detail = { event: "zalo_click", how: how, utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign };
+    try { window.dispatchEvent(new CustomEvent("tvhb:zalo_click", { detail: detail })); } catch (e) { /* bỏ qua */ }
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+    if (typeof window.fbq === "function") window.fbq("track", "Contact");
+  }
+
+  var Z = C.zalo || {};
+  var zaloUrl = isHttpUrl(Z.url) && /^https?:\/\/(zalo\.me|zaloapp\.com|chat\.zalo\.me)\//i.test(Z.url) ? Z.url : "";
+  var zaloPhone = /^0\d{9}$/.test(String(Z.phone || "")) ? String(Z.phone) : "";
+  // Mọi nút "Nhắn Zalo để đăng ký"
+  $$("[data-zalo-go]").forEach(function (a) {
+    if (zaloUrl) { a.href = zaloUrl; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("data-scroll-to"); }
+    else { a.href = "#lien-he-zalo"; a.setAttribute("data-scroll-to", "lien-he-zalo"); }
+    a.addEventListener("click", function () { trackZalo(zaloUrl ? "open" : "scroll_to_qr"); });
+  });
+  // Nút "Mở Zalo" cạnh QR và ở trạng thái sau khi gửi form: chỉ hiện khi có link đã xác nhận
+  $$("[data-zalo-open]").forEach(function (a) {
+    if (zaloUrl) { a.href = zaloUrl; a.hidden = false; a.addEventListener("click", function () { trackZalo("open"); }); }
+  });
+  // Ảnh QR thật (không chỉnh ảnh)
+  $$("[data-zalo-qr]").forEach(function (img) {
+    if (Z.qr && /^[\w\-./]+\.(png|jpe?g|webp|svg)$/i.test(Z.qr)) img.src = Z.qr; else img.closest("[data-zalo-qr-wrap]").hidden = true;
+  });
+  // Số Zalo: chỉ hiện khi đã xác nhận trong config
+  $$("[data-zalo-phone]").forEach(function (el) { if (zaloPhone) { el.textContent = zaloPhone; el.closest("[data-zalo-phone-wrap]").hidden = false; } });
 
   /* ---------- Ảnh trang trí tuỳ chọn ---------- */
   var IMG = C.images || {};
@@ -203,19 +223,23 @@
   }
 
   /* ---------- Cuộn tới form ---------- */
-  function focusFirstField() {
-    var first = $("#f-name");
-    if (first && !$("#reg-form").hidden) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+  function focusTarget(target) {
+    var el = target.id === "dang-ky" && !$("#reg-form").hidden ? $("#f-name") : target;
+    if (!el) return;
+    if (el === target && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
   }
-  $$("[data-scroll-to]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-scroll-to]");
+    if (!a) return;
+    (function () {
       var target = document.getElementById(a.getAttribute("data-scroll-to"));
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       if (history.replaceState) history.replaceState(null, "", "#" + target.id);
-      setTimeout(focusFirstField, reduceMotion ? 0 : 600);
-    });
+      setTimeout(function () { focusTarget(target); }, reduceMotion ? 0 : 600);
+    })();
   });
 
   /* ---------- Thanh cố định: chừa chỗ & ẩn khi đang ở form ---------- */
@@ -226,10 +250,12 @@
   syncStickyHeight();
   window.addEventListener("resize", syncStickyHeight);
   if ("IntersectionObserver" in window) {
-    var reg = $("#dang-ky");
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { sticky.classList.toggle("is-hidden", en.isIntersecting); });
-    }, { threshold: 0, rootMargin: "0px 0px -35% 0px" }).observe(reg);
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      sticky.classList.toggle("is-hidden", seen.size > 0);
+    }, { threshold: 0, rootMargin: "0px 0px -35% 0px" });
+    ["lien-he-zalo", "dang-ky"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* ---------- Toast & sao chép ---------- */
@@ -258,8 +284,9 @@
     var btn = e.target.closest("[data-copy]");
     if (!btn) return;
     var kind = btn.getAttribute("data-copy");
-    var text = kind === "account" ? C.bank.accountNumber : kind === "zalo" ? String(C.zaloAssistant) : lastMemo;
-    var said = { account: "Đã sao chép số tài khoản ", zalo: "Đã sao chép số Zalo trợ lý ", memo: "Đã sao chép nội dung: " };
+    var text = kind === "zalo" ? zaloPhone : kind === "account" ? C.bank.accountNumber : lastMemo;
+    if (!text) return;
+    var said = { account: "Đã sao chép số tài khoản ", zalo: "Đã sao chép số Zalo ", memo: "Đã sao chép nội dung: " };
     copyText(text).then(function () {
       showToast((said[kind] || "Đã sao chép: ") + text);
     }, function () {
@@ -360,7 +387,7 @@
     if (!validate()) return;
 
     if (!endpointReady()) {
-      setStatus("Form hiện chưa nhận đăng ký nên thông tin của bạn CHƯA được gửi đi. Bạn vui lòng nhắn Zalo Trợ lý " + C.zaloAssistant + " để giữ chỗ. Thông tin bạn đã điền vẫn được giữ nguyên.", true);
+      setStatus("Form để lại thông tin hiện chưa mở nên thông tin của bạn CHƯA được gửi đi. Bạn vẫn đăng ký được ngay bằng cách nhắn Zalo ở khối phía trên. Thông tin bạn đã điền vẫn được giữ nguyên.", true);
       return;
     }
     if (form.website.value) return; // bot
@@ -384,11 +411,9 @@
     submitBtn.disabled = true;
     var label = submitBtn.querySelector(".btn__label");
     var oldLabel = label.innerHTML;
-    label.textContent = "Đang gửi đăng ký…";
+    label.textContent = "Đang gửi…";
 
     send(payload).then(function () {
-      lastMemo = payload.transferMemo;
-      $("[data-success-memo]").textContent = lastMemo;
       form.hidden = true;
       var closed = $("[data-form-closed]"); if (closed) closed.hidden = true;
       trackRegistrationSaved();
@@ -396,11 +421,13 @@
       ok.hidden = false;
       ok.focus();
       ok.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      // Có link Zalo đã xác nhận → chuyển tiếp sang Zalo; nút "Mở Zalo" vẫn còn nếu trình duyệt không mở được
+      if (zaloUrl) setTimeout(function () { trackZalo("after_form"); window.location.assign(zaloUrl); }, 1500);
     }).catch(function (err) {
       var msg = err && err.name === "AbortError"
-        ? "Máy chủ phản hồi quá lâu nên đăng ký chưa được ghi nhận."
-        : "Gửi đăng ký chưa thành công.";
-      setStatus(msg + " Thông tin bạn điền vẫn còn nguyên — bạn vui lòng bấm gửi lại, hoặc nhắn Zalo Trợ lý " + C.zaloAssistant + ".", true);
+        ? "Máy chủ phản hồi quá lâu nên thông tin chưa được ghi nhận."
+        : "Gửi thông tin chưa thành công.";
+      setStatus(msg + " Thông tin bạn điền vẫn còn nguyên — bạn có thể bấm gửi lại, hoặc nhắn Zalo ngay ở khối phía trên.", true);
       console.warn("Lỗi gửi form:", err);
     }).then(function () {
       submitBtn.disabled = false;

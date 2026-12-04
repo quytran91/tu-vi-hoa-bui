@@ -20,16 +20,16 @@ Mọi đường dẫn đều là đường dẫn tương đối nên trang chạ
 
 ## 1. Bố cục, ảnh và video
 
-**Hành trình người xem (03/12/2026, theo cách tổ chức trang Marisa Peer):**
-1. Tiêu đề, cùng dòng "2 buổi Zoom · 500.000đ".
-2. Video giới thiệu (hoặc ảnh chân dung) đặt cạnh **form duy nhất**.
-3. Học được gì (nền hoa cà pha ngà), rồi lộ trình 5 mục và thông tin khóa học.
-4. Người dạy (chân dung khổ lớn), rồi ba bước tham gia.
-5. Phản hồi thật đã duyệt.
-6. Đoạn chốt nền tối, có khối thông tin thanh toán.
+**Hành trình người xem (04/12/2026, luồng anh Hoà xác nhận: đọc thông tin → nhắn Zalo):**
+1. Hero: tiêu đề và nút **"Nhắn Zalo để đăng ký"**. Ngay dưới là ảnh/video và khung thông tin khóa học (lịch, giờ, Zoom, thực hành, học phí).
+2. Học được gì (nền sáng), rồi lộ trình 5 mục.
+3. Người dạy, rồi 3 bước: Nhắn Zalo → Được hướng dẫn đóng học phí 500.000đ → Tham gia lớp.
+4. Phản hồi thật đã duyệt.
+5. **Khối Zalo cuối trang (`#lien-he-zalo`)**: "Hỗ trợ đăng ký qua Zalo", nút "Mở Zalo" và ảnh QR thật trên nền trắng.
+6. **Form tùy chọn** (`#dang-ky`), nằm dưới cùng: "Để lại thông tin nếu bạn muốn được liên hệ".
 
-Mọi nút "Đăng ký khóa học" đều cuộn về form ở đầu trang (`#dang-ky`).
-Trên mobile, thứ tự là tiêu đề → nút cuộn đến form → ảnh hoặc video gọn → form.
+Nút "Nhắn Zalo để đăng ký" có ở hero, khung thông tin, cuối lộ trình và thanh cố định.
+Khách không cần điền form: khi có `zalo.url`, nút mở Zalo ngay; khi chưa có, nút cuộn tới khối QR.
 
 | Vị trí | Nguồn | Tệp trong `assets/` |
 |---|---|---|
@@ -37,7 +37,8 @@ Trên mobile, thứ tự là tiêu đề → nút cuộn đến form → ảnh h
 | Ảnh chính cạnh form | `ảnh ngày 3-12/1.png`: Thầy Hoà đọc sách trong thư phòng tím. Đã so với ảnh gốc `4255715f`: cùng gương mặt | `thay-hoa-thu-phong-900/1400.webp`, `-1400.jpg` (preload) |
 | Hoạ tiết lá số phía sau ảnh | `ảnh mới tinh xảo hơn/1.png` (đã tô lại nét) | `la-so-khac-dong-hero-600/900.webp` |
 | Học được gì | `Quý Trần chat gpt/tinh-vat-la-so-tu-vi-chu-han.png`: lá số chữ Hán phồn thể 紫微斗數 trên giấy dó, cạnh nghiên mực | `la-so-chu-han-800/1200/1448.webp`, `-1200.jpg` (lazy-load) |
-| Người dạy | Ảnh gốc `98b57eb6-…jpg` (ngồi bàn làm việc) | `thay-hoa-ban-lam-viec-800/1200.webp/.jpg` (lazy-load) |
+| Người dạy | Ảnh gốc `98b57eb6-…jpg` (ngồi bàn làm việc). Ngày 04/12 đã làm sáng cục bộ vùng mặt và thân áo, giữ màu da và chi tiết cây phía sau | `thay-hoa-ban-lam-viec-800/1200.webp/.jpg` (lazy-load) |
+| QR Zalo | `4-12/mã qr.jpg`, chép nguyên tệp, không chỉnh ảnh | `zalo-qr.jpg` |
 | Đoạn chốt | `ảnh ngày 3-12/2.png`: banner tím, mép phải là giấy dó có lá số và hoa thị | `banner-chot-1000/1672.webp`, `-1672.jpg` |
 | Favicon | Ấn "紫" màu son | `favicon.svg` |
 
@@ -96,21 +97,36 @@ Mỗi mục trong `studentFeedback.items` và `communityFeedback.items` có dạ
 
 ## 4. Luồng đăng ký, nhận form và theo dõi trạng thái
 
-### 4.1 Hành trình của khách
+### 4.1 Luồng chính: Zalo (từ 04/12/2026)
 
-1. Khách đến từ TikTok, Fanpage hoặc quảng cáo Facebook. Ngay màn hình đầu, khách thấy khóa học gồm 2 buổi Zoom, học phí 500.000đ, có thực hành và hỏi đáp trên lá số học viên.
-2. Khách bấm **Đăng ký khóa học** (ở hero hoặc trên thanh cố định), trang cuộn xuống khối đăng ký.
-   Đầu khối có ba bước: Điền thông tin → Chuyển khoản 500.000đ → Nhận lời mời vào nhóm Zalo sau khi được xác nhận.
-3. Khách điền họ tên, số Zalo, câu hỏi (không bắt buộc), tick đồng ý để BTC liên hệ về lượt đăng ký, rồi bấm **Gửi đăng ký**.
-4. **Chỉ khi dịch vụ nhận form trả về `{"ok": true}`** (đã ghi vào Google Sheet), trang mới hiện:
-   - Lời báo "Đã nhận thông tin đăng ký. Bước tiếp theo là chuyển khoản học phí 500.000đ."
-   - Thông tin VietinBank, nút **Sao chép số tài khoản** và nút **Sao chép nội dung**. Nội dung chuyển khoản có dạng `TV 0912345678`.
-   - Phần **Gửi ảnh giao dịch qua Zalo trợ lý**. Nếu `config.js` có `zaloAssistantUrl`, đây là một nút mở Zalo. Nếu chưa có, trang hiện số `0785279314` kèm nút sao chép.
-   - Lời nhắc: sau khi đối chiếu, trợ lý mời khách vào nhóm Zalo kín và gửi hướng dẫn lấy lá số cùng tài liệu chuẩn bị.
-5. **Khi gửi lỗi hoặc quá thời gian chờ:** trang báo lỗi, giữ nguyên thông tin đã nhập để khách bấm gửi lại.
-   **Khi chưa có endpoint:** trang báo rõ "Form đăng ký chưa mở" và không gửi gì đi.
+Trang giới thiệu khóa học rồi đưa khách sang **Hỗ trợ đăng ký qua Zalo**. Người hỗ trợ hướng dẫn đóng học phí và mời vào lớp. Trang **không** còn hiện số tài khoản hay hướng dẫn chuyển khoản.
 
-**Link nhóm Zalo kín không có trong mã công khai** (HTML, JS, `config.js`, README, `apps-script/`). Trợ lý chỉ gửi link nhóm riêng cho từng người sau khi đã đối chiếu học phí.
+Cấu hình trong `config.js`:
+```js
+zalo: {
+  url: "",                    // link mở Zalo trực tiếp, chỉ điền khi đã xác nhận đúng tài khoản
+  qr: "assets/zalo-qr.jpg",   // ảnh QR thật
+  label: "Hỗ trợ đăng ký qua Zalo",
+  phone: "",                  // số Zalo công khai, chỉ điền khi đã xác nhận
+}
+```
+- **`zalo.url` = `http://zaloapp.com/qr/p/1gkhg6prw7wk5`**, trùng nội dung mã QR. Anh Hoà xác nhận đúng tài khoản hỗ trợ ngày 04/12/2026.
+  Mọi nút "Nhắn Zalo để đăng ký" mở link này trong tab mới; nút "Mở Zalo" cạnh QR cũng dùng link này.
+  Nếu xoá `zalo.url`, các nút sẽ quay về cuộn tới khối QR.
+- **Khi có `zalo.url`:** mọi nút "Nhắn Zalo để đăng ký" mở Zalo trong tab mới, và nút "Mở Zalo" cạnh QR hiện ra.
+- **Đổi ảnh QR:** thay `assets/zalo-qr.jpg` bằng ảnh mới. QR luôn hiện trên nền trắng, không phủ màu, không bo góc, không làm mờ.
+- **Số điện thoại Zalo cũ** (trong brief đầu tiên) đã gỡ khỏi trang. Chỉ điền `zalo.phone` khi anh Hoà xác nhận lại.
+
+**Form tùy chọn (luồng phụ):** gồm họ tên, số Zalo, câu hỏi (không bắt buộc) và ô đồng ý để được liên hệ.
+- **Khi chưa có endpoint:** form báo "chưa mở", khối Zalo vẫn dùng bình thường.
+- **Khi gửi lỗi:** form giữ nguyên thông tin đã nhập, khách vẫn bấm được nút Zalo.
+- **Khi lưu thành công:** trang hiện "Đã nhận thông tin. Bạn có thể tiếp tục qua Zalo để được hướng dẫn đóng học phí và vào lớp."
+  - Nếu có `zalo.url`: sau khoảng 1,5 giây trang tự chuyển sang Zalo, và vẫn giữ nút "Mở Zalo" phòng khi trình duyệt không mở được.
+  - Nếu chưa có link: trang hiện lại ảnh QR.
+
+**Đo lường:** bấm nút Zalo phát sự kiện `zalo_click` (cách mở: `open` hoặc `scroll_to_qr`). Lưu form thành công phát `registration_saved`. Không sự kiện nào trên trang đại diện cho việc đã thanh toán.
+
+**Link nhóm Zalo kín không có trong mã công khai.**
 
 ### 4.2 Kết nối dịch vụ nhận form (Google Apps Script → Google Sheet)
 
@@ -194,6 +210,18 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 **Chạy thử trên máy:** trong thư mục này, chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
 
 ## 6. Đã kiểm tra
+- **Luồng Zalo (04/12/2026)**, Chrome headless ở 1440 px và 390 px:
+  - Nút Zalo ở hero nằm trong màn hình đầu (đáy nút ở 476 px trên desktop, 474 px trên mobile).
+  - Bốn nút Zalo (hero, khung thông tin, lộ trình, thanh cố định) đều cuộn thẳng tới khối QR, không đi qua form.
+  - Form nằm cuối trang, sau phần người dạy và khối Zalo.
+  - QR hiện trên nền trắng, không filter, mask hay bo góc, rộng 264 px (ảnh gốc 520 px). Chụp màn hình rồi giải mã lại ra đúng `http://zaloapp.com/qr/p/1gkhg6prw7wk5`.
+  - Form khi chưa có endpoint: báo chưa mở, không gửi gì đi.
+  - Dịch vụ form giả lập trả lỗi: giữ dữ liệu, nút Zalo vẫn dùng được.
+  - Dịch vụ giả lập lưu thành công: hiện đúng câu thông báo, hiện lại QR, không còn thông tin chuyển khoản.
+  - Thử với một link Zalo giả lập: các nút mở tab mới; sau khi gửi form, trang tự chuyển sang Zalo và vẫn còn nút "Mở Zalo".
+  - Bật giảm chuyển động thì không có animation nào chạy. Không có lỗi JavaScript.
+  - Sau khi điền `zalo.url`: cả 4 nút mở `zaloapp.com/qr/p/1gkhg6prw7wk5` trong tab mới, trang gốc không đổi. Nút "Mở Zalo" hiện cạnh QR. Lưu form thành công thì trang tự chuyển sang Zalo.
+  - **Chưa quét bằng điện thoại thật.**
 - **Luồng đăng ký (03/12/2026)**, Chrome headless ở 1440 px và 390 px, có giả lập dịch vụ nhận form:
   - CTA ở hero và trên thanh cố định đều cuộn đến form và đặt con trỏ vào ô Họ tên.
   - Bỏ trống thì hiện 3 lỗi tiếng Việt. Sửa xong một ô rồi bấm ngay vào checkbox vẫn tick được: đã sửa lỗi form tự nhảy khi kiểm tra lại.
@@ -230,7 +258,8 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 
 ## 7. Còn cần điền để mở đăng ký thật
 - [ ] `registration.endpoint`: URL Apps Script (mục 4.2). **Đây là việc bắt buộc.**
-- [ ] `zaloAssistantUrl`: link Zalo chính thức của trợ lý (không bắt buộc). Đây không phải link nhóm kín.
+- [x] `zalo.url`: đã điền link của mã QR, được xác nhận ngày 04/12/2026.
+- [ ] `zalo.phone`: chỉ điền khi đã xác nhận số Zalo công khai.
 - [ ] Trợ lý nắm quy trình trạng thái và nhắc ở mục 4.3–4.4.
 - [ ] `schedule.dates`: ngày học chính thức.
 - [ ] `social.tiktok`, `social.fanpage`: URL thật (nếu muốn hiện).
