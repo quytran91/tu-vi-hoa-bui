@@ -269,6 +269,14 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 **Chạy thử trên máy:** trong thư mục này, chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
 
 ## 6. Đã kiểm tra
+- **Lượt thử thật trên bản công khai (04/12/2026, 16:17:29 giờ VN)**, gửi từ Chrome headless ở 390 px:
+  - Dữ liệu gửi: "TEST COWORK", số `0900 000 001`, UTM `cowork / test / kiem-tra`.
+  - Trình duyệt gửi đúng **1** yêu cầu. Apps Script trả `{"ok":true,"id":"2_ABaOnu…"}`, tức là mã câu trả lời Google Form tạo ra.
+  - Trong lúc chờ, nút hiện "Đang gửi đăng ký…" và bị khoá.
+  - Trang tự chuyển sang `thank-you.html` lúc 16:17:35, sau khi nhận xác nhận.
+  - Trang cảm ơn hiện đủ thông tin VietinBank. Nội dung chuyển khoản tự điền là `TV 0900000001`.
+  - QR tải đủ ảnh gốc 520 px. Chụp màn hình QR rồi giải mã ra `http://zaloapp.com/qr/p/1gkhg6prw7wk5`, và nút "Mở Zalo" trỏ cùng link.
+  - Trước đó đã gửi một yêu cầu thiếu ô đồng ý bằng curl để kiểm tra Web App. Yêu cầu này bị từ chối (`invalid`) nên không ghi gì.
 - **Form trên web → Apps Script → thank-you (04/12/2026)**, Chrome headless ở 1440 px và 390 px, với máy chủ giả lập có chống trùng giống bản thật:
   - CTA ở hero và thanh cố định cuộn tới form trong `#dang-ky`.
   - Chưa có endpoint: báo "chưa mở", không gửi gì đi.
@@ -340,9 +348,9 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 - CSS có hỗ trợ `prefers-reduced-motion` (tắt cuộn mượt và hiệu ứng chuyển động), nhưng phần này chưa được kiểm tra trên trình duyệt.
 
 ## 7. Còn cần điền để mở đăng ký thật
-- [ ] Cài `apps-script/form-bridge.gs` vào Google Form, chạy `kiemTraForm`, triển khai Web App (mục 4.1, bước 2).
-- [ ] `registration.endpoint`: URL `/exec` của Web App. **Bắt buộc**, thiếu nó form báo "chưa mở".
-- [ ] Thử đầu đến cuối trên bản công khai (mục 4.1, bước 3), rồi xoá lượt thử.
+- [x] Đã cài `apps-script/form-bridge.gs` vào Google Form "Đăng ký khóa Tử Vi 2027 — 2 buổi Zoom". `kiemTraForm` báo OK và Web App đã triển khai (04/12/2026).
+- [x] Đã điền `registration.endpoint`: Web App `…AKfycbx2pGc2…/exec`.
+- [x] Đã gửi lượt thử "TEST COWORK" lúc 16:17:29 ngày 04/12/2026 (giờ VN). **Còn việc:** xác nhận lượt này có trong Form và Sheet, rồi xoá nó.
 - [ ] (Không bắt buộc) `googleForm.url`: link Google Form dành cho người điền, chỉ dùng làm nút dự phòng khi chưa có endpoint.
 - [x] `zalo.url`: đã điền link của mã QR, được xác nhận ngày 04/12/2026.
 - [ ] `zalo.phone`: chỉ điền khi đã xác nhận số Zalo công khai.
