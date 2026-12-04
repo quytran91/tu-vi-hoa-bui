@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cảm ơn bạn đã đăng ký — Tử Vi Hoà Bùi</title>
+  <meta name="description" content="Hướng dẫn chuyển khoản học phí và liên hệ Zalo để được xác nhận vào lớp Tử Vi Hoà Bùi.">
+  <!-- Trang hướng dẫn sau khi gửi Google Form: không cần xuất hiện trên công cụ tìm kiếm -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#160F22">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="thank-you.js" defer></script>
+</head>
+<body class="ty-body">
+  <header class="topbar topbar--static">
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html" aria-label="Tử Vi Hoà Bùi — về trang khóa học">
+        <span class="brand__seal" aria-hidden="true">紫</span>
+        <span class="brand__name">Tử Vi Hoà Bùi</span>
+      </a>
+      <a class="topbar__back" href="index.html">← Về trang khóa học</a>
+    </div>
+  </header>
+
+  <main class="ty">
+    <section class="ty-head" aria-labelledby="ty-title">
+      <div class="ty-head__art" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow">ĐĂNG KÝ KHÓA HỌC 2 BUỔI ZOOM</p>
+        <h1 class="ty-head__title" id="ty-title">Cảm ơn bạn đã đăng ký!</h1>
+        <p class="ty-head__sub">Hoàn tất học phí và liên hệ Zalo để được xác nhận vào lớp.</p>
+        <ol class="ty-progress" aria-label="Các bước còn lại">
+          <li><a href="#buoc-1"><span>1</span>Chuyển khoản</a></li>
+          <li><a href="#buoc-2"><span>2</span>Kết bạn Zalo</a></li>
+          <li><a href="#buoc-3"><span>3</span>Chờ xác nhận</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="container ty-steps">
+      <!-- BƯỚC 1 -->
+      <section class="ty-step" id="buoc-1" aria-labelledby="buoc-1-title">
+        <span class="ty-step__no" aria-hidden="true">1</span>
+        <div class="ty-step__body">
+          <h2 id="buoc-1-title">Chuyển khoản <span data-bind="fee">500.000đ</span></h2>
+          <dl class="ty-bank">
+            <div><dt>Ngân hàng</dt><dd data-bind="bank-name">VietinBank</dd></div>
+            <div><dt>Số tài khoản</dt><dd><span class="mono ty-bank__acc" data-bind="account">109868250829</span>
+              <button type="button" class="btn-copy" data-copy="account">Sao chép số tài khoản</button></dd></div>
+            <div><dt>Chủ tài khoản</dt><dd data-bind="holder">BÙI ĐOÀN HOÀ</dd></div>
+            <div><dt>Số tiền</dt><dd><strong data-bind="fee">500.000đ</strong></dd></div>
+            <div><dt>Nội dung chuyển khoản</dt><dd><span class="mono"><span data-bind="prefix">TV</span> + số điện thoại bạn đã điền trong form</span></dd></div>
+          </dl>
+          <!-- Tạo nội dung chuyển khoản ngay trên trang: số điện thoại chỉ xử lý trong trình duyệt,
+               không đưa vào URL, không gửi đi đâu. -->
+          <div class="ty-memo">
+            <label for="ty-phone">Nhập lại số điện thoại đã điền để tạo nội dung chuyển khoản</label>
+            <div class="ty-memo__row">
+              <input id="ty-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="Ví dụ 0912 345 678" maxlength="20" aria-describedby="ty-phone-err">
+            </div>
+            <p class="field__err" id="ty-phone-err" aria-live="polite"></p>
+            <div class="ty-memo__out" data-memo-out hidden>
+              <span>Nội dung:</span> <strong class="mono" data-memo>TV</strong>
+              <button type="button" class="btn-copy" data-copy="memo">Sao chép nội dung</button>
+            </div>
+            <p class="ty-memo__note">Số này chỉ dùng để tạo nội dung trên máy của bạn, không được gửi đi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 2 -->
+      <section class="ty-step ty-step--zalo" id="buoc-2" aria-labelledby="buoc-2-title">
+        <span class="ty-step__no" aria-hidden="true">2</span>
+        <div class="ty-step__body">
+          <h2 id="buoc-2-title">Kết bạn Zalo và gửi ảnh giao dịch</h2>
+          <div class="ty-zalo">
+            <figure class="qr-card ty-zalo__qr" data-zalo-qr-wrap>
+              <img data-zalo-qr src="assets/zalo-qr.jpg" width="520" height="520" alt="Mã QR Zalo của bộ phận Hỗ trợ đăng ký — quét bằng ứng dụng Zalo">
+              <figcaption>Quét mã để kết bạn Zalo</figcaption>
+            </figure>
+            <div class="ty-zalo__text">
+              <p class="ty-zalo__who"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></p>
+              <p>Mã QR này dùng để <strong>kết bạn Zalo</strong> với bộ phận hỗ trợ. Đây không phải mã chuyển khoản.</p>
+              <a class="btn btn--gold" data-zalo-open href="#" target="_blank" rel="noopener" hidden>Mở Zalo</a>
+              <p class="ty-zalo__send">Khi đã kết bạn, gửi <strong>ảnh giao dịch</strong> kèm <strong>họ tên</strong> và <strong>số điện thoại đã đăng ký</strong> để bộ phận hỗ trợ dễ đối chiếu.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 3 -->
+      <section class="ty-step" id="buoc-3" aria-labelledby="buoc-3-title">
+        <span class="ty-step__no" aria-hidden="true">3</span>
+        <div class="ty-step__body">
+          <h2 id="buoc-3-title">Chờ xác nhận và nhận lời mời vào nhóm lớp</h2>
+          <p>Sau khi đối chiếu giao dịch, bộ phận hỗ trợ sẽ mời bạn vào nhóm Zalo kín của lớp và gửi tài liệu chuẩn bị.</p>
+          <p class="ty-muted">Trang này chỉ là hướng dẫn. Học phí được xác nhận khi bộ phận hỗ trợ đã đối chiếu giao dịch.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand"><span class="brand__seal" aria-hidden="true">紫</span> Tử Vi Hoà Bùi</p>
+      <div class="footer__meta">
+        <p>Khóa học 2 buổi qua Zoom · <span data-bind="fee">500.000đ</span></p>
+        <p><a href="index.html">Về trang khóa học</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

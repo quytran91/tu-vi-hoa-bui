@@ -8,7 +8,9 @@ tu-vi-hoa-bui/
 ├── index.html     ← cấu trúc và nội dung các khối
 ├── styles.css     ← giao diện
 ├── config.js      ← MỌI THỨ CẦN CẬP NHẬT: lịch, học phí, Zalo, ngân hàng, MXH, phản hồi, endpoint form
-├── apps-script/Code.gs ← mã dán vào Google Apps Script: nhận form → Google Sheet + trạng thái
+├── thank-you.html  ← trang hướng dẫn chuyển khoản + Zalo (link trong thông báo xác nhận của Google Form)
+├── thank-you.js    ← sao chép số tài khoản, tạo nội dung chuyển khoản tại chỗ, QR/nút Zalo
+├── apps-script/Code.gs ← (cách cũ, không dùng) nhận form trên trang → Google Sheet
 ├── script.js      ← đổ dữ liệu từ config, kiểm tra form, gửi form, sao chép, thanh cố định
 ├── assets/        ← ảnh đã tối ưu
 └── README.md
@@ -20,16 +22,16 @@ Mọi đường dẫn đều là đường dẫn tương đối nên trang chạ
 
 ## 1. Bố cục, ảnh và video
 
-**Hành trình người xem (04/12/2026, luồng anh Hoà xác nhận: đọc thông tin → nhắn Zalo):**
-1. Hero: tiêu đề và nút **"Nhắn Zalo để đăng ký"**. Ngay dưới là ảnh/video và khung thông tin khóa học (lịch, giờ, Zoom, thực hành, học phí).
-2. Học được gì (nền sáng), rồi lộ trình 5 mục.
-3. Người dạy, rồi 3 bước: Nhắn Zalo → Được hướng dẫn đóng học phí 500.000đ → Tham gia lớp.
-4. Phản hồi thật đã duyệt.
-5. **Khối Zalo cuối trang (`#lien-he-zalo`)**: "Hỗ trợ đăng ký qua Zalo", nút "Mở Zalo" và ảnh QR thật trên nền trắng.
-6. **Form tùy chọn** (`#dang-ky`), nằm dưới cùng: "Để lại thông tin nếu bạn muốn được liên hệ".
+**Hai trang:** `index.html` (landing) và `thank-you.html` (hướng dẫn sau khi gửi Google Form). Hai trang liên kết với nhau bằng đường dẫn tương đối.
 
-Nút "Nhắn Zalo để đăng ký" có ở hero, khung thông tin, cuối lộ trình và thanh cố định.
-Khách không cần điền form: khi có `zalo.url`, nút mở Zalo ngay; khi chưa có, nút cuộn tới khối QR.
+**Hành trình người xem trên landing:**
+1. Hero: tiêu đề và nút **"Đăng ký khóa học"**. Ngay dưới là ảnh/video và khung thông tin khóa học.
+2. Học được gì, rồi lộ trình 5 mục.
+3. Người dạy, rồi 3 bước tham gia.
+4. Phản hồi thật đã duyệt.
+5. **Khối đăng ký cuối trang (`#dang-ky`)** với nút "Đăng ký & để lại thông tin" mở Google Form.
+
+Mọi nút "Đăng ký khóa học" đều cuộn tới khối đăng ký cuối trang.
 
 | Vị trí | Nguồn | Tệp trong `assets/` |
 |---|---|---|
@@ -97,38 +99,70 @@ Mỗi mục trong `studentFeedback.items` và `communityFeedback.items` có dạ
 
 ## 4. Luồng đăng ký, nhận form và theo dõi trạng thái
 
-### 4.1 Luồng chính: Zalo (từ 04/12/2026)
+### 4.1 Luồng chính: Landing → Google Form → Trang cảm ơn (từ 04/12/2026)
 
-Trang giới thiệu khóa học rồi đưa khách sang **Hỗ trợ đăng ký qua Zalo**. Người hỗ trợ hướng dẫn đóng học phí và mời vào lớp. Trang **không** còn hiện số tài khoản hay hướng dẫn chuyển khoản.
-
-Cấu hình trong `config.js`:
-```js
-zalo: {
-  url: "",                    // link mở Zalo trực tiếp, chỉ điền khi đã xác nhận đúng tài khoản
-  qr: "assets/zalo-qr.jpg",   // ảnh QR thật
-  label: "Hỗ trợ đăng ký qua Zalo",
-  phone: "",                  // số Zalo công khai, chỉ điền khi đã xác nhận
-}
 ```
-- **`zalo.url` = `http://zaloapp.com/qr/p/1gkhg6prw7wk5`**, trùng nội dung mã QR. Anh Hoà xác nhận đúng tài khoản hỗ trợ ngày 04/12/2026.
-  Mọi nút "Nhắn Zalo để đăng ký" mở link này trong tab mới; nút "Mở Zalo" cạnh QR cũng dùng link này.
-  Nếu xoá `zalo.url`, các nút sẽ quay về cuộn tới khối QR.
-- **Khi có `zalo.url`:** mọi nút "Nhắn Zalo để đăng ký" mở Zalo trong tab mới, và nút "Mở Zalo" cạnh QR hiện ra.
-- **Đổi ảnh QR:** thay `assets/zalo-qr.jpg` bằng ảnh mới. QR luôn hiện trên nền trắng, không phủ màu, không bo góc, không làm mờ.
-- **Số điện thoại Zalo cũ** (trong brief đầu tiên) đã gỡ khỏi trang. Chỉ điền `zalo.phone` khi anh Hoà xác nhận lại.
+index.html  ──(nút "Đăng ký & để lại thông tin")──▶  Google Form
+Google Form ──(khách bấm link trong thông báo xác nhận)──▶  thank-you.html
+thank-you.html: chuyển khoản 500.000đ → kết bạn Zalo, gửi ảnh giao dịch → chờ xác nhận, nhận lời mời vào nhóm lớp
+```
 
-**Form tùy chọn (luồng phụ):** gồm họ tên, số Zalo, câu hỏi (không bắt buộc) và ô đồng ý để được liên hệ.
-- **Khi chưa có endpoint:** form báo "chưa mở", khối Zalo vẫn dùng bình thường.
-- **Khi gửi lỗi:** form giữ nguyên thông tin đã nhập, khách vẫn bấm được nút Zalo.
-- **Khi lưu thành công:** trang hiện "Đã nhận thông tin. Bạn có thể tiếp tục qua Zalo để được hướng dẫn đóng học phí và vào lớp."
-  - Nếu có `zalo.url`: sau khoảng 1,5 giây trang tự chuyển sang Zalo, và vẫn giữ nút "Mở Zalo" phòng khi trình duyệt không mở được.
-  - Nếu chưa có link: trang hiện lại ảnh QR.
+- **Trên landing:** các nút "Đăng ký khóa học" (ở hero, khung thông tin, lộ trình, thanh cố định) đều cuộn tới khối đăng ký cuối trang (`#dang-ky`).
+  Khối này có nút **"Đăng ký & để lại thông tin"** mở Google Form trong tab mới, kèm dòng: "Sau khi gửi đăng ký, bạn sẽ nhận hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp."
+- **Khi chưa có link Google Form:** nút ẩn, trang hiện "Form đăng ký đang được cập nhật…" kèm link Zalo hỗ trợ. Trang không dùng link giả.
+- **Trên `thank-you.html`:** chỉ có hướng dẫn. Trang không xác nhận thanh toán và không cấp quyền vào lớp.
+  Trang **không đọc tham số URL và không gửi dữ liệu đi**. Ô "nhập lại số điện thoại" chỉ tạo nội dung `TV + SĐT` ngay trong trình duyệt để khách sao chép.
+- **Website không biết khách đã gửi form hay chưa:** Google Forms không tự chuyển trang. Khách phải tự bấm link trong thông báo xác nhận để tới trang cảm ơn.
 
-**Đo lường:** bấm nút Zalo phát sự kiện `zalo_click` (cách mở: `open` hoặc `scroll_to_qr`). Lưu form thành công phát `registration_saved`. Không sự kiện nào trên trang đại diện cho việc đã thanh toán.
+#### Tạo Google Form
 
-**Link nhóm Zalo kín không có trong mã công khai.**
+1. Vào forms.google.com, tạo form mới, ví dụ tên "Đăng ký khóa Tử Vi 2027 — 2 buổi Zoom".
+2. Tạo các câu hỏi:
 
-### 4.2 Kết nối dịch vụ nhận form (Google Apps Script → Google Sheet)
+| Câu hỏi | Loại | Bắt buộc |
+|---|---|---|
+| Họ và tên | Câu trả lời ngắn | Có |
+| Số điện thoại dùng Zalo | Câu trả lời ngắn. Bật **Xác thực câu trả lời → Biểu thức chính quy → Khớp**, nhập `^(0\|\+84)[1-9][0-9]{8}$` (trong Google Forms gõ dấu `\|` thành `|`) | Có |
+| Điều bạn muốn hỏi về năm 2027 | Đoạn | Không |
+| Tôi đồng ý để BTC liên hệ qua điện thoại/Zalo về lượt đăng ký này | Hộp kiểm (một lựa chọn "Tôi đồng ý") | Có |
+
+3. Vào tab **Câu trả lời**, bấm biểu tượng Trang tính để lưu câu trả lời vào Google Sheet. Bộ phận hỗ trợ theo dõi trạng thái ngay trong Sheet đó (xem mục 4.3).
+4. Vào **Cài đặt → Bản trình bày → Thông báo xác nhận**, dán nội dung sau:
+
+```
+Cảm ơn bạn! Tử Vi Hoà Bùi đã nhận thông tin đăng ký. Mở trang hướng dẫn để xem cách chuyển khoản học phí, kết bạn Zalo với bộ phận hỗ trợ và gửi ảnh giao dịch để được xác nhận vào lớp:
+https://quytran91.github.io/tu-vi-hoa-bui/thank-you.html
+```
+
+   Google Forms tự biến URL thành link bấm được. Nếu đổi tên repo hoặc dùng tên miền riêng, sửa lại URL này.
+5. Bấm **Gửi → biểu tượng liên kết** (có thể tick "Rút gọn URL") và sao chép **link dành cho người điền**, dạng `https://docs.google.com/forms/d/e/…/viewform` hoặc `https://forms.gle/…`.
+   Không dùng link có `/edit`, vì đó là link chỉnh sửa.
+6. Dán link vào `config.js`:
+
+```js
+googleForm: {
+  url: "https://forms.gle/…",
+},
+```
+
+Nếu dùng GitHub Desktop: **Commit** rồi **Push origin**. Trang sẽ tự cập nhật sau 1–2 phút.
+
+**Kiểm tra lượt thử:** mở landing, bấm "Đăng ký & để lại thông tin" và gửi một lượt thử.
+- Xem câu trả lời đã có trong tab Câu trả lời hoặc trong Sheet chưa.
+- Bấm link trong thông báo xác nhận, kiểm tra nó mở đúng `thank-you.html`.
+- Trên trang cảm ơn, quét QR hoặc bấm "Mở Zalo" để chắc chắn ra đúng tài khoản hỗ trợ.
+
+Xoá lượt thử khỏi Sheet sau khi kiểm tra xong.
+
+#### Zalo ở trang cảm ơn
+
+- **QR:** ảnh `assets/zalo-qr.jpg` (QR thật, nền trắng, không chỉnh ảnh), có ghi chú "Quét mã để kết bạn Zalo".
+- **Nút "Mở Zalo":** dùng `config.js → zalo.url`, hiện là `http://zaloapp.com/qr/p/1gkhg6prw7wk5`, được xác nhận ngày 04/12/2026.
+- **Link nhóm Zalo kín không có trong mã công khai.**
+
+> **Form trên trang và `apps-script/Code.gs`** là cách nhận đăng ký cũ (Google Apps Script). Landing hiện **không** dùng cách này. Mã vẫn giữ lại phòng khi muốn quay về.
+
+### 4.2 (Cách cũ, không dùng) Kết nối form trên trang qua Google Apps Script
 
 Mã nằm sẵn trong [`apps-script/Code.gs`](apps-script/Code.gs). Tệp này chỉ để sao chép vào Apps Script, trang web không chạy nó.
 
@@ -145,6 +179,9 @@ Mã nằm sẵn trong [`apps-script/Code.gs`](apps-script/Code.gs). Tệp này c
 Học phí trong Sheet do máy chủ ghi (500.000), không lấy từ trình duyệt. Nếu đổi học phí, sửa cả `config.js` lẫn dòng `500000` trong `Code.gs`.
 
 ### 4.3 Trạng thái trong Google Sheet (nơi trợ lý quản lý)
+
+**Với Google Form** (luồng hiện tại), mở Sheet câu trả lời của form và thêm cột **Trạng thái**. Vào **Dữ liệu → Xác thực dữ liệu**, cho cột này 3 giá trị: Chờ thanh toán / Đã xác nhận học phí / Đã mời vào nhóm Zalo. Lượt mới coi là "Chờ thanh toán". Chỉ người hỗ trợ đổi trạng thái, sau khi đối chiếu giao dịch.
+Bảng dưới đây áp dụng cho cả hai cách.
 
 | Trạng thái | Khi nào | Ai đổi |
 |---|---|---|
@@ -210,6 +247,16 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 **Chạy thử trên máy:** trong thư mục này, chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
 
 ## 6. Đã kiểm tra
+- **Hai trang + Google Form (04/12/2026)**, Chrome headless ở 1440 px và 390 px:
+  - Cả 4 nút "Đăng ký khóa học" cuộn tới khối đăng ký cuối trang.
+  - Chưa có `googleForm.url`: nút ẩn, trang báo đang cập nhật, có link Zalo.
+  - Có link Google Form giả lập: nút "Đăng ký & để lại thông tin" mở link trong tab mới.
+  - `thank-you.html`: tiêu đề và 3 bước đúng; sao chép số tài khoản đúng.
+  - Ô nhập lại số điện thoại báo lỗi khi nhập sai. Nhập `+84 912 345 678` thì ra nội dung `TV 0912345678` và sao chép được.
+  - Khi nhập số, trang **không phát sinh yêu cầu mạng nào** và URL không đổi.
+  - Trên trang cảm ơn, nút "Mở Zalo" trỏ đúng `zalo.url`. Chụp màn hình QR rồi giải mã ra đúng `http://zaloapp.com/qr/p/1gkhg6prw7wk5`.
+  - Không có lỗi JavaScript trên cả hai trang.
+  - **Chưa thử với Google Form thật**, vì chưa có link.
 - **Luồng Zalo (04/12/2026)**, Chrome headless ở 1440 px và 390 px:
   - Nút Zalo ở hero nằm trong màn hình đầu (đáy nút ở 476 px trên desktop, 474 px trên mobile).
   - Bốn nút Zalo (hero, khung thông tin, lộ trình, thanh cố định) đều cuộn thẳng tới khối QR, không đi qua form.
@@ -257,11 +304,11 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 - CSS có hỗ trợ `prefers-reduced-motion` (tắt cuộn mượt và hiệu ứng chuyển động), nhưng phần này chưa được kiểm tra trên trình duyệt.
 
 ## 7. Còn cần điền để mở đăng ký thật
-- [ ] `registration.endpoint`: URL Apps Script (mục 4.2). **Đây là việc bắt buộc.**
+- [ ] `googleForm.url`: link Google Form dành cho người điền (mục 4.1). **Đây là việc bắt buộc**, thiếu nó landing chỉ báo "Form đăng ký đang được cập nhật".
+- [ ] Dán thông báo xác nhận (mục 4.1, bước 4) vào Google Form, rồi gửi một lượt thử từ đầu đến cuối.
 - [x] `zalo.url`: đã điền link của mã QR, được xác nhận ngày 04/12/2026.
 - [ ] `zalo.phone`: chỉ điền khi đã xác nhận số Zalo công khai.
 - [ ] Trợ lý nắm quy trình trạng thái và nhắc ở mục 4.3–4.4.
 - [ ] `schedule.dates`: ngày học chính thức.
 - [ ] `social.tiktok`, `social.fanpage`: URL thật (nếu muốn hiện).
 - [ ] Phản hồi thật đã được duyệt (kèm `sourceUrl` nếu có).
-- [ ] `bank.qrImage`: mã QR chuyển khoản (không bắt buộc).

@@ -37,7 +37,16 @@ window.SITE_CONFIG = {
   // ---- Học phí ----------------------------------------------------------
   fee: 500000, // đơn vị: đồng
 
-  // ---- Đăng ký qua Zalo (luồng chính) -----------------------------------
+  // ---- Đăng ký qua Google Form (luồng chính từ 04/12/2026) ---------------
+  // Landing → Google Form → khách bấm link trong thông báo xác nhận → thank-you.html
+  googleForm: {
+    // Link công khai DÀNH CHO NGƯỜI ĐIỀN (nút "Gửi" trong Google Forms → biểu tượng liên kết),
+    // dạng https://docs.google.com/forms/d/e/…/viewform hoặc https://forms.gle/…
+    // Để "" thì nút đăng ký ẩn và trang báo "Form đăng ký đang được cập nhật".
+    url: "",
+  },
+
+  // ---- Zalo hỗ trợ (dùng ở thank-you.html) --------------------------------
   // Khách bấm "Nhắn Zalo để đăng ký" → mở Zalo của người hỗ trợ, người hỗ trợ hướng dẫn đóng học phí và vào lớp.
   zalo: {
     // Link mở Zalo trực tiếp, CHỈ điền khi đã xác nhận đúng tài khoản (ví dụ "https://zalo.me/…").
@@ -50,8 +59,7 @@ window.SITE_CONFIG = {
   // TUYỆT ĐỐI không đặt link nhóm Zalo kín của lớp ở đây hay bất kỳ đâu trong repo:
   // file này công khai; người hỗ trợ chỉ gửi link nhóm sau khi đối chiếu học phí.
 
-  // Thông tin ngân hàng: KHÔNG còn hiện trên trang (người hỗ trợ gửi qua Zalo).
-  // Giữ lại để form gửi kèm nội dung chuyển khoản gợi ý "TV + SĐT" vào bảng đăng ký.
+  // Thông tin chuyển khoản: hiện ở thank-you.html (không hiện ở landing).
   bank: {
     name: "VietinBank",
     accountNumber: "109868250829",

@@ -25,7 +25,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#lien-he-zalo">Bỏ qua đến phần đăng ký qua Zalo</a>
+  <a class="skip-link" href="#dang-ky">Bỏ qua đến phần đăng ký</a>
 
   <!-- THANH ĐẦU TRANG -->
   <header class="topbar">
@@ -40,7 +40,7 @@
   </header>
 
   <main id="noi-dung-chinh">
-    <!-- 1. HERO — CTA chính: nhắn Zalo (không cần điền form) -->
+    <!-- 1. HERO — CTA "Đăng ký khóa học" cuộn đến khối đăng ký cuối trang -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__backdrop" aria-hidden="true"></div>
 
@@ -57,8 +57,8 @@
           <span>Thực hành &amp; hỏi đáp trên lá số học viên</span>
         </p>
         <div class="hero__actions">
-          <a class="btn btn--gold btn--zalo" href="#lien-he-zalo" data-zalo-go><span class="zalo-dot" aria-hidden="true">Z</span>Nhắn Zalo để đăng ký</a>
-          <p class="hero__zalo-note">Nhắn Zalo để được hướng dẫn đóng học phí và tham gia lớp.</p>
+          <a class="btn btn--gold" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
+          <p class="hero__zalo-note">2 buổi Zoom · học phí 500.000đ · thực hành trên lá số học viên.</p>
         </div>
       </div>
 
@@ -96,8 +96,8 @@
             <div><dt>Thực hành</dt><dd>Giao lưu &amp; hỏi đáp trực tiếp trên lá số học viên</dd></div>
             <div><dt>Học phí</dt><dd><strong data-bind="fee">500.000đ</strong></dd></div>
           </dl>
-          <a class="btn btn--gold btn--zalo" href="#lien-he-zalo" data-zalo-go><span class="zalo-dot" aria-hidden="true">Z</span>Nhắn Zalo để đăng ký</a>
-          <p class="info-card__note"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span> sẽ hướng dẫn bạn đóng học phí và vào lớp.</p>
+          <a class="btn btn--gold" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
+          <p class="info-card__note">Sau khi gửi đăng ký, bạn sẽ nhận hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp.</p>
         </aside>
       </div>
     </section>
@@ -150,7 +150,7 @@
           <li class="module"><span class="module__no" aria-hidden="true">04</span><h3>Khi vận khó khăn</h3><p>Nhận diện những điểm cần chú ý trong năm tới và tầm nhìn 5 năm để chủ động chuẩn bị.</p></li>
           <li class="module"><span class="module__no" aria-hidden="true">05</span><h3>Giao lưu &amp; hỏi đáp trực tiếp trên lá số học viên</h3><p>Thực hành có hướng dẫn, kèm tài liệu nhập môn gửi trước buổi học.</p></li>
         </ol>
-        <p class="roadmap__cta"><a class="btn btn--ink btn--zalo" href="#lien-he-zalo" data-zalo-go><span class="zalo-dot" aria-hidden="true">Z</span>Nhắn Zalo để đăng ký</a></p>
+        <p class="roadmap__cta"><a class="btn btn--ink" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a></p>
       </div>
     </section>
 
@@ -190,18 +190,18 @@
         <ol class="join__steps">
           <li>
             <span class="join__no" aria-hidden="true">1</span>
-            <h3>Nhắn Zalo để đăng ký</h3>
-            <p>Bấm nút "Nhắn Zalo để đăng ký" hoặc quét mã QR ở cuối trang để nhắn cho <span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span>.</p>
+            <h3>Đăng ký &amp; để lại thông tin</h3>
+            <p>Bấm "Đăng ký &amp; để lại thông tin" ở cuối trang và điền họ tên, số Zalo, câu hỏi về năm 2027 (nếu có).</p>
           </li>
           <li>
             <span class="join__no" aria-hidden="true">2</span>
-            <h3>Được hướng dẫn đóng học phí <span data-bind="fee">500.000đ</span></h3>
-            <p>Người hỗ trợ gửi thông tin đóng học phí qua Zalo và xác nhận khi đã nhận.</p>
+            <h3>Chuyển khoản học phí <span data-bind="fee">500.000đ</span></h3>
+            <p>Sau khi gửi đăng ký, bạn mở trang hướng dẫn để xem thông tin chuyển khoản.</p>
           </li>
           <li>
             <span class="join__no" aria-hidden="true">3</span>
-            <h3>Tham gia lớp</h3>
-            <p>Sau khi xác nhận học phí, bạn được mời vào nhóm Zalo kín của lớp và nhận hướng dẫn lấy lá số cùng tài liệu chuẩn bị.</p>
+            <h3>Liên hệ Zalo để vào lớp</h3>
+            <p>Gửi ảnh giao dịch qua Zalo bộ phận hỗ trợ. Sau khi đối chiếu, bạn được mời vào nhóm Zalo kín của lớp.</p>
           </li>
         </ol>
       </div>
@@ -230,87 +230,22 @@
       </div>
     </section>
 
-    <!-- ĐOẠN CHỐT: đăng ký qua Zalo (luồng chính) -->
-    <section class="closing" id="lien-he-zalo" aria-labelledby="closing-title">
+    <!-- KHỐI ĐĂNG KÝ CUỐI TRANG: mở Google Form (config.googleForm.url) -->
+    <section class="closing" id="dang-ky" tabindex="-1" aria-labelledby="closing-title">
       <div class="closing__art" aria-hidden="true"></div>
-      <div class="container closing__inner">
+      <div class="container closing__inner closing__inner--single">
         <div class="closing__text">
           <p class="eyebrow">ĐĂNG KÝ THAM GIA</p>
           <h2 id="closing-title">Hẹn bạn trong 2 buổi học Zoom</h2>
-          <p class="closing__who"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></p>
-          <p class="closing__lead">Nhắn Zalo để được hướng dẫn đóng học phí và tham gia lớp.</p>
           <ul class="closing__facts">
             <li><span data-bind="sessions">2</span> buổi tối qua Zoom</li>
+            <li><span data-bind="dates">Lịch học sẽ được cập nhật</span></li>
             <li>Học phí <strong data-bind="fee">500.000đ</strong></li>
           </ul>
-          <a class="btn btn--gold btn--zalo" data-zalo-open href="#" target="_blank" rel="noopener" hidden><span class="zalo-dot" aria-hidden="true">Z</span>Mở Zalo</a>
-          <p class="closing__phone" data-zalo-phone-wrap hidden>Số Zalo: <span class="mono" data-zalo-phone></span> <button type="button" class="btn-copy" data-copy="zalo">Sao chép</button></p>
-        </div>
-        <figure class="qr-card" data-zalo-qr-wrap>
-          <img data-zalo-qr src="assets/zalo-qr.jpg" width="520" height="520" alt="Mã QR Zalo của Hỗ trợ đăng ký — quét bằng ứng dụng Zalo">
-          <figcaption>Mở Zalo → Quét mã QR</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- LUỒNG PHỤ: form tùy chọn ở cuối trang -->
-    <section class="lead-form" aria-labelledby="form-title">
-      <div class="container lead-form__inner">
-        <!-- Form tùy chọn: gửi vào dịch vụ nhận form hiện có -->
-        <div class="form-card" id="dang-ky" tabindex="-1" aria-labelledby="form-title">
-          <h2 class="form-card__title" id="form-title">Để lại thông tin nếu bạn muốn được liên hệ</h2>
-          <p class="form-card__meta">Không bắt buộc — bạn có thể nhắn Zalo ngay ở khối phía trên.</p>
-
-          <div class="notice notice--warn" data-form-closed hidden role="status">
-            <strong>Form này chưa mở.</strong> Trang đang chờ kết nối dịch vụ nhận thông tin. Bạn vẫn đăng ký được ngay bằng cách nhắn Zalo hoặc quét mã QR ở khối phía trên.
-          </div>
-
-          <form id="reg-form" novalidate>
-            <div class="field">
-              <label for="f-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nhập họ và tên của bạn" required aria-describedby="f-name-err" maxlength="120">
-              <p class="field__err" id="f-name-err" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="f-phone">Số điện thoại Zalo <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại dùng Zalo" required aria-describedby="f-phone-err" maxlength="20">
-              <p class="field__err" id="f-phone-err" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="f-question">Điều bạn muốn hỏi về năm 2027 <span class="optional">(không bắt buộc)</span></label>
-              <textarea id="f-question" name="question" rows="3" placeholder="Bạn có thể viết câu hỏi tại đây..." maxlength="2000"></textarea>
-            </div>
-            <div class="hp" aria-hidden="true">
-              <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="field field--check">
-              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
-              <label for="f-consent">Tôi đồng ý để BTC liên hệ qua điện thoại/Zalo về lượt đăng ký này: nhắc hoàn tất học phí, mời vào nhóm lớp và gửi tài liệu học tập. <span class="req" aria-hidden="true">*</span></label>
-              <p class="field__err" id="f-consent-err" aria-live="polite"></p>
-            </div>
-
-            <div class="submit-row">
-              <div class="submit-row__main">
-                <button class="btn btn--gold" type="submit" id="f-submit">
-                  <span class="btn__label">Gửi thông tin</span>
-                </button>
-                <p class="submit-fee"><span>Học phí</span> <strong data-bind="fee">500.000đ</strong></p>
-              </div>
-              <p class="submit-note">Người hỗ trợ sẽ liên hệ qua Zalo để hướng dẫn đóng học phí và vào lớp.</p>
-            </div>
-            <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
-          </form>
-
-          <!-- Chỉ hiện sau khi dịch vụ nhận form trả về {"ok": true} -->
-          <div class="success" id="reg-success" hidden tabindex="-1">
-            <p class="success__badge">Đã nhận thông tin</p>
-            <h3>Đã nhận thông tin. Bạn có thể tiếp tục qua Zalo để được hướng dẫn đóng học phí và vào lớp.</h3>
-            <a class="btn btn--gold btn--zalo" data-zalo-open href="#" target="_blank" rel="noopener" hidden><span class="zalo-dot" aria-hidden="true">Z</span>Mở Zalo</a>
-            <figure class="qr-card qr-card--sm" data-zalo-qr-wrap>
-              <img data-zalo-qr src="assets/zalo-qr.jpg" width="520" height="520" alt="Mã QR Zalo của Hỗ trợ đăng ký — quét bằng ứng dụng Zalo">
-              <figcaption>Mở Zalo → Quét mã QR</figcaption>
-            </figure>
+          <a class="btn btn--gold btn--lg" data-gform href="#" target="_blank" rel="noopener" hidden>Đăng ký &amp; để lại thông tin</a>
+          <p class="closing__lead">Sau khi gửi đăng ký, bạn sẽ nhận hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp.</p>
+          <div class="notice notice--warn" data-gform-missing hidden role="status">
+            <strong>Form đăng ký đang được cập nhật.</strong> Bạn vui lòng quay lại sau ít phút<span data-gform-zalo hidden>, hoặc nhắn <a data-zalo-open-link href="#" target="_blank" rel="noopener"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></a> để được hướng dẫn</span>.
           </div>
         </div>
       </div>
@@ -322,7 +257,7 @@
       <p class="footer__brand"><span class="brand__seal" aria-hidden="true">紫</span> Tử Vi Hoà Bùi</p>
       <div class="footer__meta">
         <p>Khóa học 2 buổi qua Zoom · <span data-bind="fee">500.000đ</span></p>
-        <p><a href="#lien-he-zalo" data-scroll-to="lien-he-zalo"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></a></p>
+        <p><a href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a></p>
       </div>
       <nav class="footer__social" data-social aria-label="Mạng xã hội" hidden></nav>
     </div>
@@ -332,7 +267,7 @@
   <div class="sticky-cta" id="sticky-cta" role="region" aria-label="Đăng ký nhanh">
     <div class="container sticky-cta__inner">
       <p class="sticky-cta__text"><span class="sticky-cta__label">Học phí • 2 buổi Zoom</span><span class="sticky-cta__sep" aria-hidden="true">|</span><strong data-bind="fee">500.000đ</strong></p>
-      <a class="btn btn--gold btn--sm btn--zalo" href="#lien-he-zalo" data-zalo-go><span class="zalo-dot" aria-hidden="true">Z</span>Nhắn Zalo để đăng ký</a>
+      <a class="btn btn--gold btn--sm" href="#dang-ky" data-scroll-to="dang-ky">Đăng ký khóa học</a>
     </div>
   </div>
 

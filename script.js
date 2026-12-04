@@ -224,7 +224,8 @@
 
   /* ---------- Cuộn tới form ---------- */
   function focusTarget(target) {
-    var el = target.id === "dang-ky" && !$("#reg-form").hidden ? $("#f-name") : target;
+    var rf = $("#reg-form");
+    var el = rf && !rf.hidden && target.contains(rf) ? $("#f-name") : target;
     if (!el) return;
     if (el === target && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
@@ -294,8 +295,29 @@
     });
   });
 
-  /* ---------- Form ---------- */
+  /* ---------- Đăng ký qua Google Form (luồng hiện tại) ----------
+     Nút mở link công khai của Google Form. Sau khi gửi, khách bấm link trong
+     thông báo xác nhận của Google Form để tới thank-you.html. */
+  var G = C.googleForm || {};
+  var gUrl = isHttpUrl(G.url) && /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(G.url) ? G.url : "";
+  $$("[data-gform]").forEach(function (a) {
+    if (!gUrl) return;
+    a.href = gUrl; a.hidden = false;
+    a.addEventListener("click", function () {
+      var d = { event: "form_open", utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign };
+      try { window.dispatchEvent(new CustomEvent("tvhb:form_open", { detail: d })); } catch (e) { /* bỏ qua */ }
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push(d);
+    });
+  });
+  if (!gUrl) {
+    $$("[data-gform-missing]").forEach(function (el) { el.hidden = false; });
+    if (zaloUrl) $$("[data-gform-zalo]").forEach(function (el) { el.hidden = false; });
+  }
+  $$("[data-zalo-open-link]").forEach(function (a) { if (zaloUrl) a.href = zaloUrl; else a.removeAttribute("href"); });
+
+  /* ---------- Form trên trang (dự phòng, chỉ chạy nếu index.html còn #reg-form) ---------- */
   var form = $("#reg-form");
+  if (form) (function () {
   var statusEl = $("#form-status");
   var submitBtn = $("#f-submit");
   var R = C.registration || {};
@@ -434,4 +456,5 @@
       label.innerHTML = oldLabel;
     });
   });
+  })();
 })();
