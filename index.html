@@ -190,13 +190,13 @@
         <ol class="join__steps">
           <li>
             <span class="join__no" aria-hidden="true">1</span>
-            <h3>Đăng ký &amp; để lại thông tin</h3>
-            <p>Bấm "Đăng ký &amp; để lại thông tin" ở cuối trang và điền họ tên, số Zalo, câu hỏi về năm 2027 (nếu có).</p>
+            <h3>Gửi đăng ký</h3>
+            <p>Điền form ở cuối trang: họ tên, số Zalo, câu hỏi về năm 2027 (nếu có), rồi bấm "Gửi đăng ký".</p>
           </li>
           <li>
             <span class="join__no" aria-hidden="true">2</span>
             <h3>Chuyển khoản học phí <span data-bind="fee">500.000đ</span></h3>
-            <p>Sau khi gửi đăng ký, bạn mở trang hướng dẫn để xem thông tin chuyển khoản.</p>
+            <p>Gửi xong, trang tự chuyển tới hướng dẫn chuyển khoản.</p>
           </li>
           <li>
             <span class="join__no" aria-hidden="true">3</span>
@@ -230,10 +230,10 @@
       </div>
     </section>
 
-    <!-- KHỐI ĐĂNG KÝ CUỐI TRANG: mở Google Form (config.googleForm.url) -->
+    <!-- KHỐI ĐĂNG KÝ CUỐI TRANG: form gửi ngay trên web → Apps Script ghi vào Google Form → thank-you.html -->
     <section class="closing" id="dang-ky" tabindex="-1" aria-labelledby="closing-title">
       <div class="closing__art" aria-hidden="true"></div>
-      <div class="container closing__inner closing__inner--single">
+      <div class="container closing__inner closing__inner--form">
         <div class="closing__text">
           <p class="eyebrow">ĐĂNG KÝ THAM GIA</p>
           <h2 id="closing-title">Hẹn bạn trong 2 buổi học Zoom</h2>
@@ -242,11 +242,54 @@
             <li><span data-bind="dates">Lịch học sẽ được cập nhật</span></li>
             <li>Học phí <strong data-bind="fee">500.000đ</strong></li>
           </ul>
-          <a class="btn btn--gold btn--lg" data-gform href="#" target="_blank" rel="noopener" hidden>Đăng ký &amp; để lại thông tin</a>
-          <p class="closing__lead">Sau khi gửi đăng ký, bạn sẽ nhận hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp.</p>
-          <div class="notice notice--warn" data-gform-missing hidden role="status">
-            <strong>Form đăng ký đang được cập nhật.</strong> Bạn vui lòng quay lại sau ít phút<span data-gform-zalo hidden>, hoặc nhắn <a data-zalo-open-link href="#" target="_blank" rel="noopener"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></a> để được hướng dẫn</span>.
+          <p class="closing__lead">Sau khi gửi đăng ký, bạn sẽ được chuyển tới trang hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp.</p>
+        </div>
+
+        <div class="form-card">
+          <h3 class="form-card__title" id="form-title">Đăng ký khóa học</h3>
+          <p class="form-card__meta">Mất khoảng 1 phút. Các ô có dấu * là bắt buộc.</p>
+
+          <div class="notice notice--warn" data-form-closed hidden role="status">
+            <strong>Form đăng ký chưa mở.</strong> Trang đang chờ kết nối với Google Form nên thông tin gửi lúc này sẽ chưa được ghi nhận.
+            <span data-gform-zalo hidden>Bạn có thể nhắn <a data-zalo-open-link href="#" target="_blank" rel="noopener"><span data-bind="zalo-label">Hỗ trợ đăng ký qua Zalo</span></a> để được hướng dẫn.</span>
           </div>
+          <a class="btn btn--ink-line" data-gform href="#" target="_blank" rel="noopener" hidden>Mở Google Form để đăng ký</a>
+
+          <form id="reg-form" novalidate aria-labelledby="form-title">
+            <div class="field">
+              <label for="f-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nhập họ và tên của bạn" required aria-describedby="f-name-err" maxlength="120">
+              <p class="field__err" id="f-name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Số điện thoại dùng Zalo <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại dùng Zalo" required aria-describedby="f-phone-err" maxlength="20">
+              <p class="field__err" id="f-phone-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-question">Điều bạn muốn hỏi về năm 2027 <span class="optional">(không bắt buộc)</span></label>
+              <textarea id="f-question" name="question" rows="3" placeholder="Bạn có thể viết câu hỏi tại đây..." maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field field--check">
+              <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+              <label for="f-consent">Tôi đồng ý để bộ phận hỗ trợ liên hệ qua điện thoại/Zalo về lượt đăng ký này. <span class="req" aria-hidden="true">*</span></label>
+              <p class="field__err" id="f-consent-err" aria-live="polite"></p>
+            </div>
+            <div class="submit-row">
+              <div class="submit-row__main">
+                <button class="btn btn--gold" type="submit" id="f-submit">
+                  <span class="btn__label">Gửi đăng ký</span>
+                </button>
+                <p class="submit-fee"><span>Học phí</span> <strong data-bind="fee">500.000đ</strong></p>
+              </div>
+              <p class="submit-note">Bạn sẽ nhận hướng dẫn chuyển khoản ngay sau khi gửi đăng ký.</p>
+            </div>
+            <div class="form-status" id="form-status" role="alert" aria-live="assertive"></div>
+          </form>
         </div>
       </div>
     </section>

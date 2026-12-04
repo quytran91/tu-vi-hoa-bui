@@ -59,6 +59,8 @@
   if (phoneEl) {
     phoneEl.addEventListener("input", function () { update(false); });
     phoneEl.addEventListener("blur", function () { update(true); });
+    // Vừa đăng ký trên landing (cùng trình duyệt) → điền sẵn. Chỉ đọc sessionStorage, không đọc URL.
+    try { var sp = sessionStorage.getItem("tvhb_phone"); if (sp) { phoneEl.value = sp; update(false); } } catch (e) { /* bỏ qua */ }
   }
 
   document.addEventListener("click", function (e) {

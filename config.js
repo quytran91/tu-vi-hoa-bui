@@ -74,14 +74,16 @@ window.SITE_CONFIG = {
     fanpage: "",
   },
 
-  // ---- Nhận form đăng ký -------------------------------------------------
+  // ---- Nhận form đăng ký (form ngay trên trang → Google Form) -------------
+  // Dán URL Web App của apps-script/form-bridge.gs (dạng https://script.google.com/macros/s/…/exec).
+  // Để "" thì form báo "chưa mở" và KHÔNG gửi gì đi; trang chỉ chuyển sang thank-you.html
+  // khi máy chủ trả về {"ok": true} (đã ghi vào Google Form).
   registration: {
-    // type: "apps-script" (Google Apps Script → Google Sheet) | "formspree" | "json"
     type: "apps-script",
-    // Để trống "" → form hiện thông báo "chưa nhận đăng ký", KHÔNG báo thành công giả.
     endpoint: "",
-    timeoutMs: 15000,
+    timeoutMs: 25000, // Apps Script lần đầu có thể chậm vài giây
   },
+
 
   // ---- Phản hồi ---------------------------------------------------------
   // Bản công khai CHỈ hiện mục có approved: true và sample: false.

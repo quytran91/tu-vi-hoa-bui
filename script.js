@@ -295,13 +295,16 @@
     });
   });
 
-  /* ---------- Đăng ký qua Google Form (luồng hiện tại) ----------
-     Nút mở link công khai của Google Form. Sau khi gửi, khách bấm link trong
-     thông báo xác nhận của Google Form để tới thank-you.html. */
+  /* ---------- Đăng ký ----------
+     Luồng chính: form ngay tại #dang-ky → Apps Script (FormApp) ghi vào Google Form
+     → máy chủ xác nhận đã lưu → chuyển sang thank-you.html.
+     Dự phòng: nếu CHƯA có registration.endpoint nhưng có googleForm.url → hiện nút mở Google Form. */
+  var REG = C.registration || {};
+  var regReady = isHttpUrl(REG.endpoint) && /^https:\/\//.test(REG.endpoint);
   var G = C.googleForm || {};
   var gUrl = isHttpUrl(G.url) && /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(G.url) ? G.url : "";
   $$("[data-gform]").forEach(function (a) {
-    if (!gUrl) return;
+    if (!gUrl || regReady) return;
     a.href = gUrl; a.hidden = false;
     a.addEventListener("click", function () {
       var d = { event: "form_open", utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign };
@@ -309,20 +312,37 @@
       if (Array.isArray(window.dataLayer)) window.dataLayer.push(d);
     });
   });
-  if (!gUrl) {
+  if (!gUrl && !regReady && !$("#reg-form")) {
     $$("[data-gform-missing]").forEach(function (el) { el.hidden = false; });
     if (zaloUrl) $$("[data-gform-zalo]").forEach(function (el) { el.hidden = false; });
   }
   $$("[data-zalo-open-link]").forEach(function (a) { if (zaloUrl) a.href = zaloUrl; else a.removeAttribute("href"); });
 
-  /* ---------- Form trên trang (dự phòng, chỉ chạy nếu index.html còn #reg-form) ---------- */
+  /* ---------- Form đăng ký ngay trên trang (#reg-form trong #dang-ky) ---------- */
   var form = $("#reg-form");
   if (form) (function () {
   var statusEl = $("#form-status");
   var submitBtn = $("#f-submit");
   var R = C.registration || {};
   function endpointReady() { return isHttpUrl(R.endpoint) && /^https:/.test(R.endpoint); }
-  if (!endpointReady()) $("[data-form-closed]").hidden = false;
+  if (!endpointReady()) {
+    $("[data-form-closed]").hidden = false;
+    if (zaloUrl) $$("[data-gform-zalo]").forEach(function (el) { el.hidden = false; });
+  }
+  var THANK_YOU = "thank-you.html";   // đường dẫn tương đối, chạy đúng dưới /tu-vi-hoa-bui/
+
+  // Mã lượt gửi: giữ nguyên khi gửi lại cùng dữ liệu (sau lỗi mạng) để máy chủ không tạo bản ghi trùng
+  var pending = { key: "", id: "" };
+  function newId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, ""); } catch (e) { /* bỏ qua */ }
+    var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function submissionIdFor(key) {
+    if (pending.key !== key) { pending = { key: key, id: newId() }; }
+    return pending.id;
+  }
+  var busy = false;
 
   function normalizePhone(raw) {
     var s = String(raw || "").replace(/[\s.\-()]/g, "");
@@ -405,54 +425,57 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (busy) return;                                   // chặn bấm gửi lặp khi đang chờ máy chủ
     setStatus("");
     if (!validate()) return;
 
     if (!endpointReady()) {
-      setStatus("Form để lại thông tin hiện chưa mở nên thông tin của bạn CHƯA được gửi đi. Bạn vẫn đăng ký được ngay bằng cách nhắn Zalo ở khối phía trên. Thông tin bạn đã điền vẫn được giữ nguyên.", true);
+      setStatus("Form đăng ký hiện chưa mở nên thông tin của bạn CHƯA được gửi đi. Thông tin bạn đã điền vẫn được giữ nguyên.", true);
       return;
     }
     if (form.website.value) return; // bot
 
     var phone = normalizePhone(form.phone.value);
+    var name = form.name.value.trim(), question = form.question.value.trim();
     var payload = {
-      name: form.name.value.trim(),
+      submissionId: submissionIdFor([name, phone, question].join("\u0001")),
+      name: name,
       phone: phone,
-      question: form.question.value.trim(),
+      question: question,
       consent: true,
-      course: C.courseName,
-      fee: C.fee,
-      transferMemo: C.bank.transferPrefix + " " + phone,
-      page: location.origin + location.pathname,
       utm_source: utm.utm_source,
       utm_medium: utm.utm_medium,
       utm_campaign: utm.utm_campaign,
-      submittedAt: new Date().toISOString(),
     };
 
+    busy = true;
     submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
+    form.classList.add("is-sending");
     var label = submitBtn.querySelector(".btn__label");
     var oldLabel = label.innerHTML;
-    label.textContent = "Đang gửi…";
+    label.textContent = "Đang gửi đăng ký…";
 
     send(payload).then(function () {
-      form.hidden = true;
-      var closed = $("[data-form-closed]"); if (closed) closed.hidden = true;
+      // Máy chủ đã xác nhận lưu vào Google Form → mới chuyển trang.
+      try { sessionStorage.setItem("tvhb_phone", phone); } catch (e2) { /* bỏ qua */ }
       trackRegistrationSaved();
-      var ok = $("#reg-success");
-      ok.hidden = false;
-      ok.focus();
-      ok.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      // Có link Zalo đã xác nhận → chuyển tiếp sang Zalo; nút "Mở Zalo" vẫn còn nếu trình duyệt không mở được
-      if (zaloUrl) setTimeout(function () { trackZalo("after_form"); window.location.assign(zaloUrl); }, 1500);
+      pending = { key: "", id: "" };
+      label.textContent = "Đã gửi — đang chuyển trang…";
+      window.location.assign(THANK_YOU);
     }).catch(function (err) {
+      var code = err && err.message;
       var msg = err && err.name === "AbortError"
-        ? "Máy chủ phản hồi quá lâu nên thông tin chưa được ghi nhận."
-        : "Gửi thông tin chưa thành công.";
-      setStatus(msg + " Thông tin bạn điền vẫn còn nguyên — bạn có thể bấm gửi lại, hoặc nhắn Zalo ngay ở khối phía trên.", true);
+        ? "Chưa nhận được xác nhận từ máy chủ nên đăng ký có thể chưa được lưu."
+        : code === "closed" ? "Form đăng ký đang tạm đóng."
+        : code === "invalid" ? "Thông tin chưa hợp lệ, bạn kiểm tra lại họ tên và số điện thoại giúp nhé."
+        : "Gửi đăng ký chưa thành công.";
+      setStatus(msg + " Thông tin bạn điền vẫn còn nguyên — bạn có thể bấm \"Gửi đăng ký\" để thử lại (không bị ghi trùng).", true);
       console.warn("Lỗi gửi form:", err);
-    }).then(function () {
+      busy = false;
       submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+      form.classList.remove("is-sending");
       label.innerHTML = oldLabel;
     });
   });

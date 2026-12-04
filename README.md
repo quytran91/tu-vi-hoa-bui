@@ -10,7 +10,8 @@ tu-vi-hoa-bui/
 ├── config.js      ← MỌI THỨ CẦN CẬP NHẬT: lịch, học phí, Zalo, ngân hàng, MXH, phản hồi, endpoint form
 ├── thank-you.html  ← trang hướng dẫn chuyển khoản + Zalo (link trong thông báo xác nhận của Google Form)
 ├── thank-you.js    ← sao chép số tài khoản, tạo nội dung chuyển khoản tại chỗ, QR/nút Zalo
-├── apps-script/Code.gs ← (cách cũ, không dùng) nhận form trên trang → Google Sheet
+├── apps-script/form-bridge.gs ← dán vào Apps Script của Google Form: web → Google Form (FormApp), chống trùng
+├── apps-script/Code.gs ← (cách cũ, không dùng) ghi thẳng vào Sheet riêng
 ├── script.js      ← đổ dữ liệu từ config, kiểm tra form, gửi form, sao chép, thanh cố định
 ├── assets/        ← ảnh đã tối ưu
 └── README.md
@@ -29,7 +30,7 @@ Mọi đường dẫn đều là đường dẫn tương đối nên trang chạ
 2. Học được gì, rồi lộ trình 5 mục.
 3. Người dạy, rồi 3 bước tham gia.
 4. Phản hồi thật đã duyệt.
-5. **Khối đăng ký cuối trang (`#dang-ky`)** với nút "Đăng ký & để lại thông tin" mở Google Form.
+5. **Khối đăng ký cuối trang (`#dang-ky`)**: form gửi ngay trên web vào Google Form, rồi tự chuyển sang `thank-you.html`.
 
 Mọi nút "Đăng ký khóa học" đều cuộn tới khối đăng ký cuối trang.
 
@@ -99,68 +100,89 @@ Mỗi mục trong `studentFeedback.items` và `communityFeedback.items` có dạ
 
 ## 4. Luồng đăng ký, nhận form và theo dõi trạng thái
 
-### 4.1 Luồng chính: Landing → Google Form → Trang cảm ơn (từ 04/12/2026)
+### 4.1 Luồng chính: form ngay trên web → Google Form → thank-you.html
 
 ```
-index.html  ──(nút "Đăng ký & để lại thông tin")──▶  Google Form
-Google Form ──(khách bấm link trong thông báo xác nhận)──▶  thank-you.html
-thank-you.html: chuyển khoản 500.000đ → kết bạn Zalo, gửi ảnh giao dịch → chờ xác nhận, nhận lời mời vào nhóm lớp
+Nút "Đăng ký khóa học" (hero, khung thông tin, lộ trình, thanh cố định) ─▶ cuộn tới form tại #dang-ky
+Form trên web ──POST (text/plain, JSON)──▶ Apps Script Web App (apps-script/form-bridge.gs)
+Apps Script ── FormApp.createResponse().submit() ──▶ Google Form ── tự đồng bộ ──▶ Google Sheet đã liên kết
+Apps Script trả {"ok": true} ──▶ trình duyệt mới chuyển sang thank-you.html
 ```
 
-- **Trên landing:** các nút "Đăng ký khóa học" (ở hero, khung thông tin, lộ trình, thanh cố định) đều cuộn tới khối đăng ký cuối trang (`#dang-ky`).
-  Khối này có nút **"Đăng ký & để lại thông tin"** mở Google Form trong tab mới, kèm dòng: "Sau khi gửi đăng ký, bạn sẽ nhận hướng dẫn chuyển khoản và liên hệ Zalo để vào lớp."
-- **Khi chưa có link Google Form:** nút ẩn, trang hiện "Form đăng ký đang được cập nhật…" kèm link Zalo hỗ trợ. Trang không dùng link giả.
-- **Trên `thank-you.html`:** chỉ có hướng dẫn. Trang không xác nhận thanh toán và không cấp quyền vào lớp.
-  Trang **không đọc tham số URL và không gửi dữ liệu đi**. Ô "nhập lại số điện thoại" chỉ tạo nội dung `TV + SĐT` ngay trong trình duyệt để khách sao chép.
-- **Website không biết khách đã gửi form hay chưa:** Google Forms không tự chuyển trang. Khách phải tự bấm link trong thông báo xác nhận để tới trang cảm ơn.
+- **Chỉ chuyển trang sau khi máy chủ xác nhận đã lưu** (đọc được JSON `{"ok": true}`).
+  - Không dùng `no-cors`, không dùng bộ đếm thời gian, không dựa vào iframe.
+  - Khi gửi lỗi, mất mạng, hết thời gian chờ, hoặc máy chủ trả về thứ không đọc được: trang báo lỗi, giữ nguyên dữ liệu, không chuyển trang.
+- **Chống trùng:**
+  - Đang gửi thì nút bị khoá ("Đang gửi đăng ký…"), các lần bấm thêm không gửi nữa.
+  - Mỗi lượt có một `submissionId`. Gửi lại cùng dữ liệu sau lỗi sẽ dùng lại id đó. Nếu máy chủ đã lưu từ lần trước, nó trả `duplicate` thay vì tạo câu trả lời thứ hai.
+- **Không ghi thẳng vào Sheet:** script chỉ ghi vào Google Form, Form tự đồng bộ sang Sheet. Script không đổi quyền chia sẻ của Sheet.
+- **Số điện thoại** được ghi dạng `0912 345 678` để Google Sheets giữ số 0 đầu.
+- **Trang cảm ơn** tự điền sẵn nội dung `TV + SĐT` từ `sessionStorage`. Số chỉ nằm trong trình duyệt của khách, không nằm trong URL và không gửi đi lần nữa.
+- **Khi chưa có `registration.endpoint`:** form báo "Form đăng ký chưa mở" và không gửi gì. Nếu `googleForm.url` có link, trang hiện thêm nút "Mở Google Form để đăng ký" làm phương án dự phòng.
 
-#### Tạo Google Form
+#### Bước 1: chuẩn bị Google Form
 
-1. Vào forms.google.com, tạo form mới, ví dụ tên "Đăng ký khóa Tử Vi 2027 — 2 buổi Zoom".
-2. Tạo các câu hỏi:
+Các câu hỏi cần có. **Tiêu đề phải khớp với bảng `TIEU_DE_CAU_HOI`** ở đầu `form-bridge.gs`, hoặc sửa bảng đó cho khớp với form của anh/chị.
 
 | Câu hỏi | Loại | Bắt buộc |
 |---|---|---|
 | Họ và tên | Câu trả lời ngắn | Có |
-| Số điện thoại dùng Zalo | Câu trả lời ngắn. Bật **Xác thực câu trả lời → Biểu thức chính quy → Khớp**, nhập `^(0\|\+84)[1-9][0-9]{8}$` (trong Google Forms gõ dấu `\|` thành `|`) | Có |
+| Số điện thoại dùng Zalo | Câu trả lời ngắn (**không** đặt xác thực regex: website đã kiểm tra số, và số được ghi kèm dấu cách) | Có |
 | Điều bạn muốn hỏi về năm 2027 | Đoạn | Không |
-| Tôi đồng ý để BTC liên hệ qua điện thoại/Zalo về lượt đăng ký này | Hộp kiểm (một lựa chọn "Tôi đồng ý") | Có |
+| Tôi đồng ý để BTC liên hệ qua điện thoại/Zalo về lượt đăng ký này | Hộp kiểm, một lựa chọn "Tôi đồng ý" | Có |
+| *(không bắt buộc)* utm_source, utm_medium, utm_campaign | Câu trả lời ngắn | Không |
 
-3. Vào tab **Câu trả lời**, bấm biểu tượng Trang tính để lưu câu trả lời vào Google Sheet. Bộ phận hỗ trợ theo dõi trạng thái ngay trong Sheet đó (xem mục 4.3).
-4. Vào **Cài đặt → Bản trình bày → Thông báo xác nhận**, dán nội dung sau:
+Kiểm tra thêm trong form:
+- **Cài đặt → Câu trả lời → Thu thập địa chỉ email:** chọn "Không thu thập".
+- **Giới hạn 1 câu trả lời:** tắt.
+- **Liên kết Sheet:** tab **Câu trả lời → Liên kết với Trang tính** (dùng Sheet đã có hoặc tạo mới).
+
+#### Bước 2: cài script vào Form và cấp quyền (anh/chị làm)
+
+1. Mở Google Form ở chế độ chỉnh sửa, bấm **⋮ (Thêm) → Trình chỉnh sửa tập lệnh** (Apps Script).
+2. Xoá mã mẫu, dán toàn bộ `apps-script/form-bridge.gs`, rồi bấm 💾 **Lưu**.
+3. Chọn hàm `kiemTraForm` và bấm **▶ Chạy**. Google sẽ hiện các màn hình sau:
+   - **"Cần có quyền ủy quyền"**: bấm **Xem xét quyền** và chọn tài khoản sở hữu form.
+   - **"Google chưa xác minh ứng dụng này"**: bấm **Nâng cao → Đi tới … (không an toàn)**. Đây là script của chính anh/chị.
+   - **Danh sách quyền**: chỉ có *"Xem và quản lý biểu mẫu mà ứng dụng này đã được cài đặt"* (`forms.currentonly`, nghĩa là chỉ form này). Bấm **Cho phép**.
+4. Xem **Nhật ký thực thi**: phải có dòng **"OK — sẵn sàng nhận đăng ký từ website."** Nếu có dòng "LỖI", sửa theo hướng dẫn trong dòng đó.
+5. Bấm **Triển khai → Tùy chọn triển khai mới**. Ở biểu tượng ⚙ chọn **Ứng dụng web**, rồi đặt:
+   - **Thực thi dưới dạng:** *Tôi (email của anh/chị)*.
+   - **Người có quyền truy cập:** *Bất kỳ ai*.
+
+   Bấm **Triển khai** và sao chép **URL ứng dụng web** (kết thúc bằng `/exec`).
+6. Gửi URL `/exec` đó cho người làm web, hoặc tự dán vào `config.js`:
+
+```js
+registration: { type: "apps-script", endpoint: "https://script.google.com/macros/s/…/exec", timeoutMs: 25000 },
+```
+
+Mỗi lần sửa `form-bridge.gs`, vào **Triển khai → Quản lý các bản triển khai → ✎ → Phiên bản: Phiên bản mới → Triển khai** để giữ nguyên URL.
+
+#### Bước 3: thử đầu đến cuối trên bản công khai
+
+1. Mở https://quytran91.github.io/tu-vi-hoa-bui/, bấm "Đăng ký khóa học", rồi điền dữ liệu giả. Ví dụ họ tên `THỬ NGHIỆM — xoá sau`, số `0900 000 001`.
+2. Bấm "Gửi đăng ký". Trang phải tự chuyển tới https://quytran91.github.io/tu-vi-hoa-bui/thank-you.html.
+3. Mở Google Form, tab **Câu trả lời**: số câu trả lời phải tăng **đúng 1**. Mở Sheet liên kết: có **đúng 1** dòng mới.
+4. Trên điện thoại, mở trang cảm ơn, quét QR bằng Zalo và bấm "Mở Zalo". Cả hai phải ra đúng tài khoản hỗ trợ.
+5. Xoá câu trả lời thử trong Form và xoá dòng thử trong Sheet.
+
+#### Thông báo xác nhận của Google Form (không bắt buộc)
+
+Thông báo này chỉ hiện cho người điền **trực tiếp trên Google Form** (qua nút dự phòng). Khách điền trên web thì được chuyển trang tự động.
 
 ```
 Cảm ơn bạn! Tử Vi Hoà Bùi đã nhận thông tin đăng ký. Mở trang hướng dẫn để xem cách chuyển khoản học phí, kết bạn Zalo với bộ phận hỗ trợ và gửi ảnh giao dịch để được xác nhận vào lớp:
 https://quytran91.github.io/tu-vi-hoa-bui/thank-you.html
 ```
 
-   Google Forms tự biến URL thành link bấm được. Nếu đổi tên repo hoặc dùng tên miền riêng, sửa lại URL này.
-5. Bấm **Gửi → biểu tượng liên kết** (có thể tick "Rút gọn URL") và sao chép **link dành cho người điền**, dạng `https://docs.google.com/forms/d/e/…/viewform` hoặc `https://forms.gle/…`.
-   Không dùng link có `/edit`, vì đó là link chỉnh sửa.
-6. Dán link vào `config.js`:
-
-```js
-googleForm: {
-  url: "https://forms.gle/…",
-},
-```
-
-Nếu dùng GitHub Desktop: **Commit** rồi **Push origin**. Trang sẽ tự cập nhật sau 1–2 phút.
-
-**Kiểm tra lượt thử:** mở landing, bấm "Đăng ký & để lại thông tin" và gửi một lượt thử.
-- Xem câu trả lời đã có trong tab Câu trả lời hoặc trong Sheet chưa.
-- Bấm link trong thông báo xác nhận, kiểm tra nó mở đúng `thank-you.html`.
-- Trên trang cảm ơn, quét QR hoặc bấm "Mở Zalo" để chắc chắn ra đúng tài khoản hỗ trợ.
-
-Xoá lượt thử khỏi Sheet sau khi kiểm tra xong.
-
 #### Zalo ở trang cảm ơn
 
-- **QR:** ảnh `assets/zalo-qr.jpg` (QR thật, nền trắng, không chỉnh ảnh), có ghi chú "Quét mã để kết bạn Zalo".
-- **Nút "Mở Zalo":** dùng `config.js → zalo.url`, hiện là `http://zaloapp.com/qr/p/1gkhg6prw7wk5`, được xác nhận ngày 04/12/2026.
+- **QR:** `assets/zalo-qr.jpg` (QR thật, nền trắng, không chỉnh ảnh), có ghi chú "Quét mã để kết bạn Zalo".
+- **Nút "Mở Zalo":** dùng `zalo.url` = `http://zaloapp.com/qr/p/1gkhg6prw7wk5`, được xác nhận ngày 04/12/2026.
 - **Link nhóm Zalo kín không có trong mã công khai.**
 
-> **Form trên trang và `apps-script/Code.gs`** là cách nhận đăng ký cũ (Google Apps Script). Landing hiện **không** dùng cách này. Mã vẫn giữ lại phòng khi muốn quay về.
+> **`apps-script/Code.gs`** là cách cũ, ghi thẳng vào một Sheet riêng. **Không dùng cùng lúc** với `form-bridge.gs`.
 
 ### 4.2 (Cách cũ, không dùng) Kết nối form trên trang qua Google Apps Script
 
@@ -247,6 +269,20 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 **Chạy thử trên máy:** trong thư mục này, chạy `python -m http.server 8000` rồi mở `http://localhost:8000`.
 
 ## 6. Đã kiểm tra
+- **Form trên web → Apps Script → thank-you (04/12/2026)**, Chrome headless ở 1440 px và 390 px, với máy chủ giả lập có chống trùng giống bản thật:
+  - CTA ở hero và thanh cố định cuộn tới form trong `#dang-ky`.
+  - Chưa có endpoint: báo "chưa mở", không gửi gì đi.
+  - Máy chủ báo lỗi: giữ đủ dữ liệu, không chuyển trang. Gửi lại dùng **cùng** `submissionId`, máy chủ lưu **1** bản ghi, rồi trang mới chuyển sang thank-you.
+  - Bấm gửi 3 lần liên tục (máy chủ chậm 2 giây): chỉ **1** yêu cầu được gửi. Nút hiện "Đang gửi đăng ký…" và bị khoá.
+  - Hết thời gian chờ dù máy chủ đã lưu: không chuyển trang. Gửi lại thì máy chủ trả `duplicate`, vẫn **1** bản ghi, rồi mới chuyển trang.
+  - Mất mạng hoặc phản hồi HTML (không phải JSON): báo lỗi, không chuyển trang.
+  - Trang cảm ơn tự điền `TV 0912345678`, số điện thoại không nằm trong URL.
+  - `form-bridge.gs` chạy với FormApp giả lập:
+    - ghép đúng 4 câu hỏi (hộp kiểm hoặc trắc nghiệm);
+    - chống trùng theo id;
+    - từ chối số sai, thiếu ô đồng ý hoặc thiếu id;
+    - báo lỗi khi form đóng hoặc thiếu câu hỏi.
+  - **Chưa chạy trên Google Apps Script và Google Form thật.**
 - **Hai trang + Google Form (04/12/2026)**, Chrome headless ở 1440 px và 390 px:
   - Cả 4 nút "Đăng ký khóa học" cuộn tới khối đăng ký cuối trang.
   - Chưa có `googleForm.url`: nút ẩn, trang báo đang cập nhật, có link Zalo.
@@ -304,8 +340,10 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 - CSS có hỗ trợ `prefers-reduced-motion` (tắt cuộn mượt và hiệu ứng chuyển động), nhưng phần này chưa được kiểm tra trên trình duyệt.
 
 ## 7. Còn cần điền để mở đăng ký thật
-- [ ] `googleForm.url`: link Google Form dành cho người điền (mục 4.1). **Đây là việc bắt buộc**, thiếu nó landing chỉ báo "Form đăng ký đang được cập nhật".
-- [ ] Dán thông báo xác nhận (mục 4.1, bước 4) vào Google Form, rồi gửi một lượt thử từ đầu đến cuối.
+- [ ] Cài `apps-script/form-bridge.gs` vào Google Form, chạy `kiemTraForm`, triển khai Web App (mục 4.1, bước 2).
+- [ ] `registration.endpoint`: URL `/exec` của Web App. **Bắt buộc**, thiếu nó form báo "chưa mở".
+- [ ] Thử đầu đến cuối trên bản công khai (mục 4.1, bước 3), rồi xoá lượt thử.
+- [ ] (Không bắt buộc) `googleForm.url`: link Google Form dành cho người điền, chỉ dùng làm nút dự phòng khi chưa có endpoint.
 - [x] `zalo.url`: đã điền link của mã QR, được xác nhận ngày 04/12/2026.
 - [ ] `zalo.phone`: chỉ điền khi đã xác nhận số Zalo công khai.
 - [ ] Trợ lý nắm quy trình trạng thái và nhắc ở mục 4.3–4.4.
