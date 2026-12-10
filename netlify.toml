@@ -1,0 +1,38 @@
+# Netlify: trang tĩnh, không cần build — xuất bản nguyên thư mục gốc của repo.
+[build]
+  publish = "."
+  command = ""
+
+# Bảo mật cơ bản cho mọi trang
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Ảnh và font ít đổi → cho trình duyệt giữ lâu
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# HTML, JS, CSS đổi theo mỗi lần đẩy code → luôn kiểm tra bản mới
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Mã Apps Script chỉ để tham khảo trong repo, không cần phục vụ trên web
+[[redirects]]
+  from = "/apps-script/*"
+  to = "/"
+  status = 302

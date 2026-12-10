@@ -260,7 +260,31 @@ Landing page chỉ giới thiệu **khóa cộng đồng 500.000đ** (2 buổi Z
 
 Đặt `type: "formspree"` và `endpoint: "https://formspree.io/f/xxxx"`. Formspree không có cột Trạng thái hay chặn sai thứ tự như Sheet, nên trợ lý phải tự theo dõi ở nơi khác. Vì vậy nên dùng Apps Script.
 
-## 5. Bật GitHub Pages
+## 5. Đưa lên Netlify (tên miền chính, khuyên dùng)
+
+Netlify tự cập nhật mỗi khi đẩy code lên GitHub, và URL không lộ tên tài khoản GitHub. Cấu hình nằm sẵn trong `netlify.toml`: không cần build, xuất bản thư mục gốc.
+
+1. Vào https://app.netlify.com, đăng nhập (tài khoản đã dùng cho Bông Dua Fleur).
+2. Bấm **Add new site → Import an existing project → GitHub**, rồi chọn repo **quytran91/tu-vi-hoa-bui**.
+3. Ở màn hình cấu hình:
+   - **Branch to deploy:** `main`
+   - **Build command:** để trống
+   - **Publish directory:** `.` (Netlify tự đọc từ `netlify.toml`)
+
+   Bấm **Deploy**.
+4. Đổi tên site: **Site configuration → Change site name** → `tuvihoabui`. Địa chỉ sẽ là **https://tuvihoabui.netlify.app**.
+5. **Quan trọng:** nếu Netlify để site ở chế độ *Private* hoặc bật *Password protection*, khách sẽ gặp màn hình đăng nhập, trong khi chủ site vẫn xem bình thường nên rất dễ bỏ sót.
+   Vào **Site configuration → Access & security → Visitor access**, chọn **Public**. Kiểm tra lại bằng cửa sổ ẩn danh.
+6. Cập nhật thông báo xác nhận của Google Form (mục 4.1) sang link mới: `https://tuvihoabui.netlify.app/thank-you.html`.
+
+Form vẫn chạy bình thường trên tên miền mới mà không phải sửa Apps Script, vì Web App nhận yêu cầu từ mọi tên miền.
+
+### GitHub Pages (bản cũ, vẫn chạy song song)
+
+Bản cũ vẫn ở https://quytran91.github.io/tu-vi-hoa-bui/ và tự cập nhật cùng lúc.
+Muốn tắt: vào repo **Settings → Pages → Source: None**.
+
+### Cách bật GitHub Pages
 
 1. Tạo repository mới (ví dụ `tu-vi-hoa-bui`), rồi tải **toàn bộ nội dung thư mục này** lên nhánh `main`. `index.html` phải nằm ở thư mục gốc của repo.
 2. Vào **Settings → Pages → Build and deployment**: chọn *Source* là **Deploy from a branch**, *Branch* là **main** / **/(root)**, rồi bấm **Save**.
