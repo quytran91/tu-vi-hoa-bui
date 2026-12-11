@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
     sessions: 2,
     // Để trống [] khi chưa công bố → trang hiện "Lịch học sẽ được cập nhật".
     // Khi chốt lịch, điền dạng "YYYY-MM-DD", ví dụ: ["2026-12-19", "2026-12-20"]
-    dates: [],
+    dates: ["2027-01-15", "2027-01-16"], // anh Hoà chốt ngày khai giảng (11/12/2026)
     timeStart: "20:00",
     timeEnd: "22:30",
     timezoneLabel: "giờ Việt Nam",

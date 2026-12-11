@@ -379,6 +379,6 @@ Muốn tắt: vào repo **Settings → Pages → Source: None**.
 - [x] `zalo.url`: đã điền link của mã QR, được xác nhận ngày 04/12/2026.
 - [ ] `zalo.phone`: chỉ điền khi đã xác nhận số Zalo công khai.
 - [ ] Trợ lý nắm quy trình trạng thái và nhắc ở mục 4.3–4.4.
-- [ ] `schedule.dates`: ngày học chính thức.
+- [x] `schedule.dates`: khai giảng 15–16/01/2027 (Thứ Sáu và Thứ Bảy), anh Hoà chốt ngày 11/12/2026. Giờ học vẫn ghi "dự kiến" 20:00–22:30.
 - [ ] `social.tiktok`, `social.fanpage`: URL thật (nếu muốn hiện).
 - [ ] Phản hồi thật đã được duyệt (kèm `sourceUrl` nếu có).
